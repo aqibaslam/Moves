@@ -41,6 +41,8 @@ function isGateExempt(pathname: string): boolean {
     // Public ad landing page (updated design) and its static bundle.
     pathname === '/landing-page' ||
     pathname === '/bf-sale-pdp' ||
+    pathname === '/landing-hero-2' ||
+    pathname.startsWith('/landing-hero-2/') ||
     pathname === '/aligner-lander' ||
     pathname === '/black-friday' ||
     pathname.startsWith('/landing-ads/') ||
