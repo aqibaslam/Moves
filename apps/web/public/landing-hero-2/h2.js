@@ -83,16 +83,10 @@
     const box = $('.lh-how'); if (box && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? auto() : clearInterval(timer)))).observe(box); else auto();
   }
 
-  /* ---------- prices: mobile tabs + countdown ---------- */
+  /* ---------- prices: mobile tabs ---------- */
   const cards = $$('#lhCards .lh-pc'), tabs = $$('#lhTabs button'), thumb = $('#lhTabs i');
   const pick = (i) => { cards.forEach((c, k) => c.classList.toggle('on', k === i)); tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); if (thumb) thumb.style.transform = `translateX(${i * 100}%)`; };
   tabs.forEach((t) => t.addEventListener('click', () => pick(+t.dataset.i))); if (tabs.length) pick(2);
-  const END = Date.parse('2026-12-31T23:59:59Z'), pad = (n) => String(n).padStart(2, '0');
-  const cd = $('#lhCd');
-  const tick = () => { if (!cd) return; let s = Math.max(0, Math.floor((END - Date.now()) / 1000));
-    const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
-    [['d', d], ['h', h], ['m', m], ['s', s]].forEach(([k, v]) => { const el = $(`[data-u="${k}"]`, cd); if (el) el.textContent = pad(v); }); };
-  tick(); setInterval(tick, 1000);
 
   /* ---------- bento: "included" list cycles the highlight ---------- */
   const ev = $$('#lhEv li');
