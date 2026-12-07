@@ -42,6 +42,7 @@ function isGateExempt(pathname: string): boolean {
     pathname === '/landing-page' ||
     pathname === '/bf-sale-pdp' ||
     pathname === '/landing-hero-2' ||
+    pathname === '/clear-aligners-london' ||
     pathname.startsWith('/landing-hero-2/') ||
     pathname === '/aligner-lander' ||
     pathname === '/black-friday' ||

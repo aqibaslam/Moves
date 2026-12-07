@@ -4,9 +4,9 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
-  title: 'Make your Move — MOVES Clear Aligners',
+  title: 'Clear Aligners London | Dentist-Led, From £995 | MOVES',
   description:
-    'Clear aligners, planned and signed off by a London dentist. Book a free video call with MOVES to see if they’re right for you.',
+    'Dentist-led clear aligners in London from £995. Free video consultation, 3D scan and fitting in person, whitening and retainers included. Book with MOVES.',
   robots: { index: false, follow: false, nocache: true },
 };
 

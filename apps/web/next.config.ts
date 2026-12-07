@@ -47,6 +47,12 @@ const nextConfig: NextConfig = {
   // Promoted out of `experimental` in Next 16.
   typedRoutes: true,
 
+  // The ads landing page moved from /landing-hero-2 to an SEO-friendly handle.
+  // Static assets stay under /landing-hero-2/* and are not affected.
+  async redirects() {
+    return [{ source: '/landing-hero-2', destination: '/clear-aligners-london', permanent: true }];
+  },
+
   // Home page: serve the funnel-2026 page at the root URL (movesuk.com/) while
   // keeping the clean "/" path. `beforeFiles` runs before the filesystem route,
   // so it overrides the existing app/(frontend)/page.tsx at "/".
