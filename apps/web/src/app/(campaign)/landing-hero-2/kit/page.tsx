@@ -42,8 +42,8 @@ export default function Hero2KitPage() {
 
   <h2 class="lh-h2" style="font-size:1.75rem;margin:56px 0 24px">Accordion</h2>
   <div id="lhFaq">
-    <div class="lh-q open"><button type="button" aria-expanded="true">Do they hurt?<span class="lh-x" aria-hidden="true"></span></button><div class="lh-qa"><div><p>Expect some pressure for a day or two as each new tray settles in.</p></div></div></div>
-    <div class="lh-q"><button type="button" aria-expanded="false">How long does treatment take?<span class="lh-x" aria-hidden="true"></span></button><div class="lh-qa"><div><p>It depends on your teeth. Your dentist will tell you on the call.</p></div></div></div>
+    <div class="lh-q open"><button type="button" aria-expanded="true">Do they hurt?<span class="lh-plus" aria-hidden="true"></span></button><div class="lh-qa"><div><p>Expect some pressure for a day or two as each new tray settles in.</p></div></div></div>
+    <div class="lh-q"><button type="button" aria-expanded="false">How long does treatment take?<span class="lh-plus" aria-hidden="true"></span></button><div class="lh-qa"><div><p>It depends on your teeth. Your dentist will tell you on the call.</p></div></div></div>
   </div>
 
   <h2 class="lh-h2" style="font-size:1.75rem;margin:56px 0 24px">Motion rules</h2>

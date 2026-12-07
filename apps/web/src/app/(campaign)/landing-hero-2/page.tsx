@@ -29,7 +29,6 @@ export default function LandingHero2Page() {
       <link rel="stylesheet" href="/video-slider/video-slider.css" />
       <div id="main" className="lh" dangerouslySetInnerHTML={{ __html: markup }} />
       <Script src="/landing-hero-2/h2.js" strategy="afterInteractive" />
-      <Script src="/video-slider/video-slider.js" strategy="afterInteractive" />
     </>
   );
 }

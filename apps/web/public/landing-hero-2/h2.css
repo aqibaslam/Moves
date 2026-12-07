@@ -37,8 +37,10 @@
   --lh-body: var(--font-moves-body), 'Public Sans', system-ui, sans-serif;
 
   --lh-pad: 80px;
-  --lh-max: 1280px;
-  --lh-r-card: 24px;
+  --lh-max: 1280px; /* content width; page frame caps at 1440 */
+  --lh-r-card: 24px; /* every card, image, panel, banner */
+  --lh-r-sm: 14px;   /* rows, chips, small boxes */
+  --lh-r-xs: 10px;
   --lh-r-pill: 999px;
 
   --lh-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -476,3 +478,97 @@
   .lh .lh-strip-track { transform: none; }
 }
 
+
+/* ============================================================
+   FEEDBACK PASS (7 Dec): page frame, header, radii, spacing, zoom
+   ============================================================ */
+.lh-hero, .lh-how, .lh-fin, .lh-ft { max-width: 1440px; margin-inline: auto; }
+.lh-sec { padding-block: 80px; }
+.lh-head { margin-bottom: 50px; }
+#quiz { padding-block: 0; }
+[aria-labelledby="lh-pr-t"] { padding-block: 80px 40px; }
+[aria-labelledby="lh-4-t"] { padding-block: 40px 80px; }
+#faq { padding-block: 0 80px; }
+.lh-how-in { padding-block: 100px; }
+@media (max-width: 760px) {
+  .lh-sec, .lh-stories { padding-block: 56px; }
+  .lh-head { margin-bottom: 32px; }
+  #quiz { padding-block: 0; }
+  [aria-labelledby="lh-pr-t"] { padding-block: 56px 24px; }
+  [aria-labelledby="lh-4-t"] { padding-block: 28px 56px; }
+  #faq { padding-block: 0 56px; }
+  .lh-how-in { padding-block: 56px; }
+}
+
+/* ---- header: page width, bottom border, ghost button (Figma Nav) ---- */
+.lh-nav { inset: 0 auto auto 50%; transform: translateX(-50%); width: 100%; max-width: 1440px; border-bottom: 0.5px solid rgba(255, 255, 255, 0.6); }
+.lh-nav.is-solid { background: rgba(9, 22, 32, 0.72); }
+.lh-btn--nav { --btn-bg: transparent; --btn-fg: var(--lh-white); --btn-bg-h: var(--lh-white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9); font-family: var(--lh-body); font-weight: 500; letter-spacing: -0.007em; }
+.lh-btn--nav::after { display: none; }
+@media (hover: hover) { .lh-btn--nav:hover { color: var(--lh-ink); box-shadow: inset 0 0 0 1px var(--lh-white); } }
+.lh-nav.is-solid .lh-btn--nav { --btn-bg: transparent; --btn-fg: var(--lh-white); }
+.lh-nav.is-solid .lh-btn--nav:hover { --btn-fg: var(--lh-ink); }
+
+/* ---- hero: crisp image, bottom corners clip the marquee ---- */
+.lh-hero { border-radius: 0 0 var(--lh-r-card) var(--lh-r-card); clip-path: inset(0 round 0 0 var(--lh-r-card) var(--lh-r-card)); }
+.lh-hero-media img { transform: none; animation: none; transition: transform 1.2s var(--lh-ease); }
+@media (hover: hover) { .lh-hero:hover .lh-hero-media img { transform: scale(1.03); } }
+
+/* ---- one radius scale ---- */
+.lh-quiz-photo, .lh-quiz-box, .lh-how-card, .lh-pc, .lh-cc, .lh-bc, .lh-fin-box, .lh-ft-box, .lh-wcard, .lh-story { border-radius: var(--lh-r-card); }
+.lh-incl, .lh-ev li, .lh-bubble { border-radius: var(--lh-r-sm); }
+.lh-badge, .lh-ev { border-radius: 16px; }
+.lh-fin-card { border-radius: var(--lh-r-card); }
+.lh-ft-trust li { border-radius: var(--lh-r-sm); }
+
+/* ---- teeth icons (exact Figma SVGs) ---- */
+.lh-teeth { width: 120px; height: 52px; flex: none; transition: transform var(--lh-t-base) var(--lh-ease); }
+.lh-pc-teeth { width: 72px; height: 31px; margin: 16px 0 10px; }
+.lh-opt { min-height: 81px; }
+
+/* ---- hover zoom on every image ---- */
+.lh-quiz-photo img, .lh-wmedia img, .lh-how-media img, .lh-bc-img img, .lh-fin-bg img, .lh-story img { transition: transform 900ms var(--lh-ease); }
+@media (hover: hover) {
+  .lh-quiz-photo:hover img { transform: scale(1.05); }
+  .lh-story:hover img { transform: scale(1.06); }
+  .lh-fin-box:hover .lh-fin-bg img { transform: scale(1.04); }
+  .lh-how-media:hover img { transform: scale(1.03); }
+  .lh-bc:hover .lh-bc-img img { transform: scale(1.05); }
+}
+.lh-wcard:first-child .lh-wmedia img { mix-blend-mode: multiply; }
+
+/* ---- stories: Figma tiles, name on the video, no play button ---- */
+.lh-stories-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.lh-story { position: relative; display: block; width: 100%; aspect-ratio: 243 / 530; overflow: hidden; padding: 0; background: var(--lh-stone); color: var(--lh-white); text-align: center; -webkit-tap-highlight-color: transparent; transform: translateZ(0); }
+.lh-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lh-story::after { content: ''; position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(0deg, rgba(9, 22, 32, 0.72), transparent); }
+.lh-story-name { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 20px; font-family: var(--lh-display); font-weight: 580; font-size: 1rem; line-height: 1.2; }
+.lh-story-tag { position: absolute; z-index: 2; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: var(--lh-r-pill); background: var(--lh-white); color: var(--lh-ink); font-family: var(--lh-display); font-weight: 580; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.lh-story-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--lh-coral); }
+@media (max-width: 900px) {
+  .lh-stories-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(var(--lh-pad) * -1); padding-inline: var(--lh-pad); scrollbar-width: none; }
+  .lh-stories-row::-webkit-scrollbar { display: none; }
+  .lh-stories-row li { flex: 0 0 230px; scroll-snap-align: start; }
+}
+
+/* ---- includes bar ---- */
+.lh-incl { justify-content: center; gap: 140px; padding: 18px 40px; }
+.lh-incl > b { margin-right: 0; }
+@media (max-width: 1100px) { .lh-incl { gap: 48px; } }
+@media (max-width: 760px) { .lh-incl { gap: 14px; justify-content: flex-start; padding: 18px; } }
+
+/* ---- FAQ: CSS-only plus (gradients, no svg / pseudo-elements), sticky left ---- */
+.lh-plus { width: 16px; height: 16px; flex: none; color: var(--lh-ink);
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  transition: transform var(--lh-t-base) var(--lh-ease); }
+.lh-q.open .lh-plus { transform: rotate(45deg); }
+.lh-faq-l { position: sticky; top: 96px; align-self: start; }
+.lh-faq-in { align-items: start; }
+@media (max-width: 900px) { .lh-faq-l { position: static; } }
+
+/* ---- footer links ---- */
+.lh-ft .lh-logo { color: inherit; }
+.lh-copy { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--lh-t-base) var(--lh-ease); padding-bottom: 2px; }
+@media (hover: hover) { .lh-copy:hover { background-size: 100% 1px; } }
