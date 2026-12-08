@@ -624,3 +624,7 @@
   .lh-bc { min-height: 0; aspect-ratio: 350 / 440; }
 }
 @media (max-width: 760px) { .lh-bc-img { height: 64%; } .lh-wmedia { height: 74%; } }
+
+/* ---- hero + header background span the full screen; content stays on the 1440 frame ---- */
+.lh-hero { max-width: none; margin-inline: 0; }
+.lh-nav { inset: 0 0 auto 0; transform: none; max-width: none; width: auto; padding-inline: max(var(--lh-pad), calc((100% - var(--lh-max)) / 2)); }
