@@ -794,3 +794,7 @@
 
 /* mobile prices: tighter gap between the "Every Move includes" card and the CTA */
 @media (max-width: 760px) { .lh-pr-foot { margin-top: 16px; gap: 10px; } }
+
+/* comparison rows: text centred, status icon pinned right */
+.lh-cc li { position: relative; justify-content: center; text-align: center; padding-inline: 40px; }
+.lh-cc li .lh-ic { position: absolute; right: 0; top: 50%; margin-top: -12px; }
