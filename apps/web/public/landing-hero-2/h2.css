@@ -814,3 +814,16 @@
 /* final CTA: breathing room under the note on every screen */
 .lh-fin-box { padding-bottom: 56px; }
 @media (max-width: 760px) { .lh-fin-box { padding-bottom: 40px; } .lh-fin-note { margin-top: 16px; } }
+
+/* footer on mobile: aligned link grid, even trust cards, steady rhythm */
+@media (max-width: 760px) {
+  .lh-ft-top { flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: 24px; }
+  .lh-ft nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; width: 100%; font-size: 1rem; }
+  .lh-ft nav a { white-space: nowrap; }
+  .lh-ft-mid { flex-direction: column; gap: 24px; padding-block: 24px; }
+  .lh-ft-mid p { margin-top: 10px; line-height: 1.45; max-width: none; }
+  .lh-ft-trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .lh-ft-trust li { width: auto; min-height: 104px; justify-content: space-between; padding: 16px; }
+  .lh-ft-trust li:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 88px; }
+  .lh-ft-bot { padding-top: 24px; gap: 20px; }
+}
