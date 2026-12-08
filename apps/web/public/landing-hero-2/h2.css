@@ -742,3 +742,14 @@
   .lh-hero-copy .lh-btn { width: 100%; justify-content: center; }
   .lh-strip { background: var(--lh-ink); backdrop-filter: none; -webkit-backdrop-filter: none; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 }
+
+/* mobile stories: left inset kept when snapping, shorter tiles */
+@media (max-width: 760px) {
+  .lh-stories-row { scroll-padding-inline: var(--lh-pad); }
+  .lh-stories-row li { flex: 0 0 min(64vw, 240px); }
+  .lh-story { aspect-ratio: 240 / 380; }
+}
+
+/* quiz photo: keep the head in frame when the box is short */
+.lh-quiz-photo img { object-position: 50% 0%; }
+@media (max-width: 1000px) { .lh-quiz-photo { aspect-ratio: 350 / 300; } }
