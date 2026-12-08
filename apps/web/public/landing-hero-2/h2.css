@@ -719,3 +719,8 @@
 /* ---- one family everywhere: Season Mix (Figma). Footer links, buttons, labels, prices, chips included ---- */
 .lh, .lh :is(a, button, li, span, b, s, small, p, label, input, div, nav, em, strong, h1, h2, h3, h4) { font-family: var(--lh-display); }
 .lh .lh-ft nav a { font-weight: 580; }
+
+/* ---- weights per Figma (420 body); lighter text rendering on mobile ---- */
+.lh { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+.lh-proof, .lh-proof b { font-weight: 420; }
+.lh-proof { font-size: 0.875rem; opacity: 1; }
