@@ -638,3 +638,21 @@
 .lh-story:focus-visible .lh-play { background: var(--lh-coral); }
 @media (prefers-reduced-motion: reduce) { .lh-play::after { animation: none; display: none; } }
 @media (max-width: 760px) { .lh-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; } }
+
+/* quiz footer note: first line runs on to "after your" */
+.lh-qfoot { gap: 16px; }
+.lh-qfoot p { flex: 1 1 auto; max-width: 74ch; font-size: 0.75rem; text-wrap: wrap; }
+.lh-qfoot .lh-btn { flex: none; }
+
+/* ---- "What you get" cards: image flush with the card edges, bg seamless, no overlap with titles ---- */
+.lh-wcard:first-child .lh-wmedia { height: 68%; }
+.lh-wcard:first-child .lh-wmedia img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; mix-blend-mode: multiply; filter: brightness(1.045); }
+.lh-wcard:nth-child(2) .lh-wmedia { height: 70%; }
+.lh-wcard:nth-child(2) .lh-wmedia img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center bottom; }
+.lh-wcard:nth-child(2) { background: linear-gradient(160deg, #efeae5, #f2eee9 55%, #e7e2dc); }
+
+/* ---- how it works: bg spans the screen, smaller phone image ---- */
+.lh-how { max-width: none; margin-inline: 0; }
+.lh-how-in { min-height: 0; }
+.lh-how-media img { width: min(100%, 400px); }
+@media (max-width: 1000px) { .lh-how-media img { width: min(80%, 340px); } }
