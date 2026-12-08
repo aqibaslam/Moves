@@ -798,3 +798,5 @@
 /* comparison rows: text centred, status icon pinned right */
 .lh-cc li { position: relative; justify-content: center; text-align: center; padding-inline: 40px; }
 .lh-cc li .lh-ic { position: absolute; right: 0; top: 50%; margin-top: -12px; }
+.lh-cc li .lh-var { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+.lh-cc li:has(.lh-var) { padding-inline: 64px; }
