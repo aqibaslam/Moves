@@ -23,7 +23,7 @@ export default function Hero2KitPage() {
 <div class="lh-in lh-sec">
   <p class="lh-eyebrow">Hero 2 · component kit</p>
   <h1 class="lh-h2">Buttons, pills and motion.</h1>
-  <p class="lh-lede" style="margin-top:16px">Display font variable: <code>--lh-display</code> (Season Mix once licensed, Glacial Indifference until then). Body: Public Sans.</p>
+  <p class="lh-lede" style="margin-top:16px">Display font variable: <code>--lh-display</code> (Season Mix-TRIAL, static woff2 from the Figma font zip). Body: Public Sans.</p>
 
   <h2 class="lh-h2" style="font-size:1.75rem;margin:56px 0 24px">Buttons</h2>
   <div style="display:grid;gap:20px">

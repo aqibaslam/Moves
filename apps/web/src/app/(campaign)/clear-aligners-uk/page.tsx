@@ -25,6 +25,10 @@ export default function LandingHero2Page() {
   const markup = fs.readFileSync(path.join(process.cwd(), 'public', 'landing-hero-2', 'markup.html'), 'utf8');
   return (
     <>
+      <link rel="preload" as="font" type="font/woff2" href="/landing-hero-2/fonts/SeasonMix-Regular.woff2" crossOrigin="anonymous" />
+      <link rel="preload" as="font" type="font/woff2" href="/landing-hero-2/fonts/SeasonMix-Medium.woff2" crossOrigin="anonymous" />
+      <link rel="preload" as="font" type="font/woff2" href="/landing-hero-2/fonts/SeasonMix-SemiBold.woff2" crossOrigin="anonymous" />
+      <link rel="preload" as="font" type="font/woff2" href="/landing-hero-2/fonts/SeasonMix-Bold.woff2" crossOrigin="anonymous" />
       <link rel="stylesheet" href="/landing-hero-2/h2.css" />
       <link rel="preload" as="image" href="/landing-hero-2/img/hero.png" fetchPriority="high" />
       <link rel="stylesheet" href="/video-slider/video-slider.css" />

@@ -2,18 +2,17 @@
    MOVES — Landing "Hero 2"  (Figma: Development-Ads-landings · node 1:2160)
    Desktop 1440 · Mobile 390.
 
-   FONT: Season Mix = the Season variable collection font at SERF 50
-   (weights 420 / 580 / 670 / 780 exactly as in Figma). This is the TRIAL file;
-   swap in the licensed file at the same path before it ships for good.
+   FONT: Season Mix-TRIAL, the exact static files from the Figma font zip
+   (300 / 420 / 580 / 670 / 780 / 900), Latin-subset woff2 in /fonts and
+   preloaded in page.tsx. TRIAL files: swap in the licensed ones at the same paths.
    ============================================================ */
 
-@font-face {
-  font-family: 'Season Mix';
-  src: url('/landing-hero-2/SeasonCollectionVF-TRIAL.ttf') format('truetype');
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-}
+@font-face { font-family: 'Season Mix'; src: url('/landing-hero-2/fonts/SeasonMix-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: block; }
+@font-face { font-family: 'Season Mix'; src: url('/landing-hero-2/fonts/SeasonMix-Regular.woff2') format('woff2'); font-weight: 420; font-style: normal; font-display: block; }
+@font-face { font-family: 'Season Mix'; src: url('/landing-hero-2/fonts/SeasonMix-Medium.woff2') format('woff2'); font-weight: 580; font-style: normal; font-display: block; }
+@font-face { font-family: 'Season Mix'; src: url('/landing-hero-2/fonts/SeasonMix-SemiBold.woff2') format('woff2'); font-weight: 670; font-style: normal; font-display: block; }
+@font-face { font-family: 'Season Mix'; src: url('/landing-hero-2/fonts/SeasonMix-Bold.woff2') format('woff2'); font-weight: 780; font-style: normal; font-display: block; }
+@font-face { font-family: 'Season Mix'; src: url('/landing-hero-2/fonts/SeasonMix-Heavy.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: block; }
 
 .lh {
   /* ---- tokens (only place raw values live in this page) ---- */
@@ -50,7 +49,6 @@
   --lh-t-slow: 700ms;
 
   font-family: var(--lh-body);
-  font-variation-settings: 'SERF' 50;
   color: var(--lh-ink);
   background: var(--lh-white);
   -webkit-font-smoothing: antialiased;
@@ -827,3 +825,6 @@
   .lh-ft-trust li:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 88px; }
   .lh-ft-bot { padding-top: 24px; gap: 20px; }
 }
+
+/* Season Mix ships exactly 300/420/580/670/780/900: never fake a weight, and in-between weights snap to the nearest real one */
+.lh { font-synthesis: none; }
