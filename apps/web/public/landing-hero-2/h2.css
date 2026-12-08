@@ -849,3 +849,18 @@
   .lh-sticky .lh-btn::after, .lh-hero .lh-btn::after { animation-duration: 5.2s; }
 }
 @media (prefers-reduced-motion: reduce) { .lh-btn::after, .lh-btn[data-pulse] { animation: none !important; } }
+
+/* ============================================================
+   MOBILE RHYTHM: every section = 40px top / 40px bottom, 20px sides,
+   24px from heading to content. One scale, no per-section exceptions.
+   ============================================================ */
+@media (max-width: 760px) {
+  main > section:not(.lh-hero) { padding-block: 40px !important; }
+  main > section.lh-how { padding-block: 0 !important; }
+  main > section.lh-how .lh-how-in { padding-block: 40px !important; min-height: 0; }
+  main > section.lh-fin { padding: 40px 20px !important; }
+  main > section.lh-fin .lh-fin-box { padding-inline: 20px; padding-bottom: 32px; min-height: 640px; }
+  .lh-head { margin-bottom: 24px !important; }
+  .lh-sec .lh-in, .lh-how-in { padding-inline: 20px; }
+  .lh-ft { padding: 0 20px 20px; }
+}
