@@ -4,10 +4,10 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
-  title: 'Clear Aligners London | Dentist-Led, From £995 | MOVES',
+  title: 'Clear Aligners UK | Dentist-Led, From £995 | MOVES',
   description:
-    'Dentist-led clear aligners in London from £995. Free video consultation, 3D scan and fitting in person, whitening and retainers included. Book with MOVES.',
-  alternates: { canonical: 'https://movesuk.com/clear-aligners-london' },
+    'Dentist-led clear aligners in the UK from £995. Free video consultation, 3D scan and fitting in person, whitening and retainers included. Book with MOVES.',
+  alternates: { canonical: 'https://movesuk.com/clear-aligners-uk' },
   robots: { index: true, follow: true },
 };
 

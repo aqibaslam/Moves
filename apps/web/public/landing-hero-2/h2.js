@@ -99,7 +99,7 @@
     let saved = {}; try { saved = JSON.parse(localStorage.getItem('mv-attribution') || '{}'); } catch (e) {}
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach((k) => { const v = (q.get(k) || saved[k] || '').slice(0, 200); if (v) out.set(k, v); });
     try { localStorage.setItem('mv-attribution', JSON.stringify({ ...saved, ...Object.fromEntries(out), landing_page_variant: VARIANT })); } catch (e) {}
-    out.set('lp', VARIANT); out.set('offer', OFFER); out.set('from', '/clear-aligners-london');
+    out.set('lp', VARIANT); out.set('offer', OFFER); out.set('from', '/clear-aligners-uk');
     let fx = ''; try { fx = localStorage.getItem('mv-fx') || ''; } catch (e) {} if (fx) out.set('fx', fx);
     return '/book?' + out.toString();
   };
