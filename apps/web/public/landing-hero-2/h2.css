@@ -656,3 +656,62 @@
 .lh-how-in { min-height: 0; }
 .lh-how-media img { width: min(100%, 400px); }
 @media (max-width: 1000px) { .lh-how-media img { width: min(80%, 340px); } }
+
+/* ---- price cards: soft layered shadow + hairline edge ---- */
+.lh-pc {
+  box-shadow:
+    0 0 0 1px rgba(9, 22, 32, 0.05),
+    0 1px 2px rgba(9, 22, 32, 0.05),
+    0 8px 16px -6px rgba(9, 22, 32, 0.10),
+    0 24px 40px -20px rgba(9, 22, 32, 0.18);
+}
+.lh-pc.is-dark {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 2px 4px rgba(9, 22, 32, 0.18),
+    0 16px 28px -8px rgba(9, 22, 32, 0.32),
+    0 36px 56px -24px rgba(9, 22, 32, 0.45);
+}
+@media (hover: hover) {
+  .lh-pc:hover {
+    box-shadow:
+      0 0 0 1px rgba(9, 22, 32, 0.06),
+      0 2px 4px rgba(9, 22, 32, 0.06),
+      0 14px 24px -8px rgba(9, 22, 32, 0.14),
+      0 40px 60px -24px rgba(9, 22, 32, 0.28);
+  }
+  .lh-pc.is-dark:hover {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 2px 4px rgba(9, 22, 32, 0.2),
+      0 22px 36px -10px rgba(9, 22, 32, 0.4),
+      0 50px 70px -28px rgba(9, 22, 32, 0.55);
+  }
+}
+
+/* ---- bento cards: image sits below the title/description, never over it ---- */
+.lh-bc-img { inset: 132px 0 0 0; height: auto; align-items: flex-end; }
+.lh-bc-img img { height: 100%; width: 100%; object-fit: contain; object-position: center bottom; }
+@media (max-width: 1000px) { .lh-bc-img { inset: 120px 0 0 0; height: auto; } }
+@media (max-width: 760px) { .lh-bc { aspect-ratio: auto; min-height: 460px; } .lh-bc-img { inset: 112px 0 0 0; height: auto; } }
+
+/* bento photos carry their own warm backdrop: multiply it into the card so no box edge shows */
+.lh-bc:not(.lh-bc--blue) .lh-bc-img img { mix-blend-mode: multiply; filter: brightness(1.07); }
+.lh-bc:nth-child(4) .lh-bc-img img { object-fit: cover; object-position: center bottom; }
+
+/* ---- FAQ plus / minus: drawn on the button itself (no span, no ::before/::after) ---- */
+.lh-q > button {
+  padding-right: 40px;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: right 2px center, right 9px center;
+  background-size: 16px 1.5px, 1.5px 16px;
+  transition: background-size var(--lh-t-base) var(--lh-ease);
+}
+.lh-q.open > button { background-size: 16px 1.5px, 1.5px 0; }
+@media (prefers-reduced-motion: reduce) { .lh-q > button { transition: none; } }
+
+/* ---- final CTA: background box spans the screen with side padding (no auto margins); content stays on page width ---- */
+.lh-fin { max-width: none; margin-inline: 0; padding: 10px var(--lh-pad); }
+.lh-fin-box { padding-inline: max(24px, calc((100% - var(--lh-max)) / 2)); }
+@media (max-width: 760px) { .lh-fin { padding: 8px; } }
