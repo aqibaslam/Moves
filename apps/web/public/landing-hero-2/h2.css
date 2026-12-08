@@ -784,3 +784,10 @@
   .lh-pr-foot { flex-direction: column; align-items: stretch; text-align: center; }
   .lh-btn { justify-content: center; }
 }
+
+@media (max-width: 760px) {
+  .lh-how-card .lh-btn, .lh-bc .lh-btn, .lh-ev .lh-btn, .lh-fin-card .lh-btn { display: flex; width: 100%; align-self: stretch; }
+  /* price tabs: compact 48px pill, thumb inset evenly */
+  .lh-tabs button { min-height: 40px; }
+  .lh-tabs i { top: 4px; bottom: 4px; }
+}
