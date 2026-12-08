@@ -806,3 +806,7 @@
   .lh-cc-h { flex-direction: column; align-items: flex-start; gap: 12px; }
   .lh-cc-h .lh-tag { align-self: flex-start; }
 }
+
+/* blue "Everything included" card: the glass panel stops short of the card edge so the photo frames it evenly */
+.lh-bc--blue { padding-bottom: 24px; }
+@media (max-width: 760px) { .lh-bc--blue { padding: 40px 16px 20px; } .lh-ev { margin-top: 20px; } }
