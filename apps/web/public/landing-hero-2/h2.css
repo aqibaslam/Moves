@@ -768,3 +768,6 @@
   .lh-qprice span { display: block; line-height: 1.4; }
   .lh-qfoot { margin-top: 24px; padding-top: 20px; gap: 16px; border-top: 1px solid var(--lh-line); }
 }
+
+/* mobile "what you get" carousel: keep the left inset when snapping */
+@media (max-width: 760px) { .lh-wyg-grid { scroll-padding-inline: var(--lh-pad); } }
