@@ -724,3 +724,15 @@
 .lh { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 .lh-proof, .lh-proof b { font-weight: 420; }
 .lh-proof { font-size: 0.875rem; opacity: 1; }
+
+/* ---- mobile hero: show the whole face instead of a tight crop; photo fades into the ink panel carrying the copy ---- */
+@media (max-width: 760px) {
+  .lh-hero { background: linear-gradient(180deg, #6f9cc6 0%, #3d6a96 40%, var(--lh-ink) 100%); }
+  .lh-hero-media { inset: 0 0 auto 0; height: 66%; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .lh-hero-media img { object-position: 68% 22%; }
+  .lh-hero::after { background: linear-gradient(0deg, rgba(9, 22, 32, 0.96) 0%, rgba(9, 22, 32, 0.78) 38%, transparent 64%); }
+}
+
+/* hero sub copy: Figma mobile = 16px / 420, solid white */
+.lh-hero-sub { color: var(--lh-white); opacity: 1; }
+@media (max-width: 760px) { .lh-hero-sub { font-weight: 420; font-size: 1rem; } }
