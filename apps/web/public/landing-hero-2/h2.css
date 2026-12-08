@@ -736,3 +736,9 @@
 /* hero sub copy: Figma mobile = 16px / 420, solid white */
 .lh-hero-sub { color: var(--lh-white); opacity: 1; }
 @media (max-width: 760px) { .lh-hero-sub { font-weight: 420; font-size: 1rem; } }
+
+/* mobile hero: full-width CTA; marquee bar continues the hero's ink panel */
+@media (max-width: 760px) {
+  .lh-hero-copy .lh-btn { width: 100%; justify-content: center; }
+  .lh-strip { background: var(--lh-ink); backdrop-filter: none; -webkit-backdrop-filter: none; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+}
