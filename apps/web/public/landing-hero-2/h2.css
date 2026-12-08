@@ -777,3 +777,10 @@
   .lh-how-media { justify-content: center; }
   .lh-how-media img { width: min(88%, 340px); aspect-ratio: 1 / 1.05; object-fit: cover; object-position: 34% 0%; margin-inline: auto; }
 }
+
+/* every in-page CTA is full width on mobile */
+@media (max-width: 760px) {
+  .lh-how-card > .lh-btn, .lh-pr-foot, .lh-pr-foot .lh-btn, .lh-ev .lh-btn, .lh-ft-bot .lh-btn, .lh-cta-row, .lh-cta-row .lh-btn, .lh-qfoot .lh-btn { width: 100%; }
+  .lh-pr-foot { flex-direction: column; align-items: stretch; text-align: center; }
+  .lh-btn { justify-content: center; }
+}
