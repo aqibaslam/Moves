@@ -810,3 +810,7 @@
 /* blue "Everything included" card: the glass panel stops short of the card edge so the photo frames it evenly */
 .lh-bc--blue { padding-bottom: 24px; }
 @media (max-width: 760px) { .lh-bc--blue { padding: 40px 16px 20px; } .lh-ev { margin-top: 20px; } }
+
+/* final CTA: breathing room under the note on every screen */
+.lh-fin-box { padding-bottom: 56px; }
+@media (max-width: 760px) { .lh-fin-box { padding-bottom: 40px; } .lh-fin-note { margin-top: 16px; } }
