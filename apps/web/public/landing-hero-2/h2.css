@@ -758,3 +758,13 @@
 .lh-qtop { margin-bottom: 14px; }
 .lh-qq { margin-bottom: 20px; }
 @media (max-width: 760px) { .lh-qtop { margin-bottom: 12px; } .lh-qq { margin-bottom: 16px; } }
+
+/* quiz result: even vertical rhythm on mobile (name → bars → price → note → footer) */
+@media (max-width: 760px) {
+  .lh-qres { margin-top: 24px; gap: 20px; align-items: start; }
+  .lh-qres h3 { margin-top: 10px; }
+  .lh-bars { margin-top: 16px; }
+  .lh-qprice b { line-height: 1.1; margin-bottom: 8px; }
+  .lh-qprice span { display: block; line-height: 1.4; }
+  .lh-qfoot { margin-top: 24px; padding-top: 20px; gap: 16px; border-top: 1px solid var(--lh-line); }
+}
