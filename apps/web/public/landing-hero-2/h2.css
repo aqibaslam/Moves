@@ -791,3 +791,6 @@
   .lh-tabs button { min-height: 40px; }
   .lh-tabs i { top: 4px; bottom: 4px; }
 }
+
+/* mobile prices: tighter gap between the "Every Move includes" card and the CTA */
+@media (max-width: 760px) { .lh-pr-foot { margin-top: 16px; gap: 10px; } }
