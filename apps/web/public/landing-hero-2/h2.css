@@ -771,3 +771,9 @@
 
 /* mobile "what you get" carousel: keep the left inset when snapping */
 @media (max-width: 760px) { .lh-wyg-grid { scroll-padding-inline: var(--lh-pad); } }
+
+/* mobile how-it-works image: shorter, phone centred in the frame */
+@media (max-width: 1000px) {
+  .lh-how-media { justify-content: center; }
+  .lh-how-media img { width: min(88%, 340px); aspect-ratio: 1 / 1.05; object-fit: cover; object-position: 34% 0%; margin-inline: auto; }
+}
