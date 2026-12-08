@@ -753,3 +753,8 @@
 /* quiz photo: keep the head in frame when the box is short */
 .lh-quiz-photo img { object-position: 50% 0%; }
 @media (max-width: 1000px) { .lh-quiz-photo { aspect-ratio: 350 / 300; } }
+
+/* quiz header: tighter, even rhythm (label → question → options) */
+.lh-qtop { margin-bottom: 14px; }
+.lh-qq { margin-bottom: 20px; }
+@media (max-width: 760px) { .lh-qtop { margin-bottom: 12px; } .lh-qq { margin-bottom: 16px; } }
