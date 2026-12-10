@@ -864,3 +864,24 @@
   .lh-sec .lh-in, .lh-how-in { padding-inline: 20px; }
   .lh-ft { padding: 0 20px 20px; }
 }
+
+/* ---------- BEFORE / AFTER carousel (replaces story videos) ---------- */
+.lh-ba-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; outline-offset: 4px; }
+.lh-ba-row::-webkit-scrollbar { display: none; }
+.lh-ba-row li.lh-ba { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 295 / 197; overflow: hidden; border-radius: var(--lh-r-card); background: var(--lh-stone); }
+.lh-ba img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 900ms var(--lh-ease); }
+@media (hover: hover) { .lh-ba:hover img { transform: scale(1.04); } }
+.lh-ba-l { position: absolute; top: 12px; padding: 4px 10px; border-radius: var(--lh-r-pill); background: rgba(255, 255, 255, 0.85); color: var(--lh-ink); font-family: var(--lh-display); font-weight: 580; font-size: 0.6875rem; line-height: 1.2; }
+.lh-ba-l--b { left: 12px; }
+.lh-ba-l--a { left: calc(50% + 12px); }
+.lh-ba-nav { display: flex; gap: 10px; margin-top: 20px; }
+.lh-ba-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--lh-line); background: var(--lh-white); color: var(--lh-ink); transition: background-color var(--lh-t-base), color var(--lh-t-base), transform var(--lh-t-base) var(--lh-ease); }
+.lh-ba-btn svg { width: 20px; height: 20px; }
+@media (hover: hover) { .lh-ba-btn:hover { background: var(--lh-ink); color: var(--lh-white); } }
+.lh-ba-btn:active { transform: scale(.95); }
+@media (max-width: 1024px) { .lh-ba-row li.lh-ba { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 760px) {
+  .lh-ba-row { margin-inline: calc(var(--lh-pad) * -1); padding-inline: var(--lh-pad); scroll-padding-inline: var(--lh-pad); gap: 12px; }
+  .lh-ba-row li.lh-ba { flex: 0 0 88%; }
+  .lh-ba-nav { display: none; }
+}

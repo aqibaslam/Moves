@@ -113,26 +113,10 @@
     ['/booking-v2/styles.v4.css', '/booking-v2/interactions.v5.js?v=4'].forEach((h) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); });
   }, { passive: true, capture: true });
 
-  /* ---------- stories: tile opens the Drive video in the shared lightbox (.vsl-modal styles) ---------- */
-  // Order = tile order. Confirm each Drive id belongs to the person named on its tile.
-  const VIDEOS = ['1BuYxjdrcBfwAYxDeIRgJS7uoFW31eiSU', '1loIP2t7vziPUnALhZJqdcx6-XBlfA9yZ', '1jdUAaSyVYZ0Vmq-Z6Q5ajn_BxlvhcB4i', '1V-y8HP602xdsDvRe3MzjkbwqMKzLmjJN', '1862_8Zy8V1k-vBi5xQ2nfKxUqBhRoeD0'];
-  let modal, frame, opener;
-  const closeVideo = () => { if (!modal) return; modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; const f = $('iframe', frame); if (f) f.remove(); if (opener) opener.focus({ preventScroll: true }); };
-  const openVideo = (i, btn) => {
-    if (!modal) {
-      modal = document.createElement('div'); modal.className = 'vsl-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-hidden', 'true');
-      modal.innerHTML = '<div class="vsl-frame"><span class="vsl-spin" aria-hidden="true"></span><button type="button" class="vsl-x" aria-label="Close video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>';
-      document.body.appendChild(modal); frame = $('.vsl-frame', modal);
-      modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('.vsl-x')) closeVideo(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeVideo(); });
-    }
-    opener = btn; const old = $('iframe', frame); if (old) old.remove();
-    frame.style.backgroundImage = `url(/video-slider/posters/video-${i + 1}.webp)`; frame.classList.add('is-loading');
-    const f = document.createElement('iframe'); f.addEventListener('load', () => frame.classList.remove('is-loading'));
-    f.src = `https://drive.google.com/file/d/${VIDEOS[i]}/preview`; f.title = 'MOVES video'; f.allow = 'autoplay; fullscreen; encrypted-media'; f.setAttribute('allowfullscreen', ''); frame.appendChild(f);
-    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
-    const x = $('.vsl-x', modal); if (x) x.focus({ preventScroll: true });
-    track2('video_open', { video_name: btn.dataset.name });
-  };
-  $$('.lh-story').forEach((b) => b.addEventListener('click', () => openVideo(+b.dataset.v, b)));
+  /* ---------- before/after row: arrows scroll one card ---------- */
+  const baRow = $('#lhStories');
+  $$('.lh-ba-btn').forEach((b) => b.addEventListener('click', () => {
+    const step = (baRow.querySelector('li') || baRow).getBoundingClientRect().width + 16;
+    baRow.scrollBy({ left: +b.dataset.dir * step, behavior: 'smooth' });
+  }));
 })();
