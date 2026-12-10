@@ -113,10 +113,14 @@
     ['/booking-v2/styles.v4.css', '/booking-v2/interactions.v5.js?v=4'].forEach((h) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); });
   }, { passive: true, capture: true });
 
-  /* ---------- before/after row: arrows scroll one card ---------- */
-  const baRow = $('#lhStories');
-  $$('.lh-ba-btn').forEach((b) => b.addEventListener('click', () => {
-    const step = (baRow.querySelector('li') || baRow).getBoundingClientRect().width + 16;
-    baRow.scrollBy({ left: +b.dataset.dir * step, behavior: 'smooth' });
-  }));
+  /* ---------- before/after row: arrows scroll one card, bar tracks position ---------- */
+  const baRow = $('#lhStories'), baThumb = $('#lhBaThumb');
+  const baStep = () => (baRow.querySelector('li') || baRow).getBoundingClientRect().width + parseFloat(getComputedStyle(baRow).columnGap || 16);
+  $$('.lh-ba-btn').forEach((b) => b.addEventListener('click', () => baRow.scrollBy({ left: +b.dataset.dir * baStep(), behavior: 'smooth' })));
+  const baSync = () => {
+    const max = baRow.scrollWidth - baRow.clientWidth, w = baRow.clientWidth / baRow.scrollWidth, p = max > 0 ? baRow.scrollLeft / max : 0;
+    baThumb.style.width = (w * 100) + '%'; baThumb.style.transform = `translateX(${p * (1 / w - 1) * 100}%)`;
+    $$('.lh-ba-btn').forEach((b) => { b.disabled = (+b.dataset.dir < 0 && p <= 0.01) || (+b.dataset.dir > 0 && p >= 0.99); });
+  };
+  baRow.addEventListener('scroll', baSync, { passive: true }); window.addEventListener('resize', baSync); baSync();
 })();

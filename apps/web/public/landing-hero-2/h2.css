@@ -885,3 +885,30 @@
   .lh-ba-row li.lh-ba { flex: 0 0 88%; }
   .lh-ba-nav { display: none; }
 }
+
+/* ---------- BEFORE / AFTER v2: header row, separate photos, progress bar ---------- */
+.lh-ba-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.lh-ba-top .lh-head { margin-bottom: 0 !important; }
+.lh-ba-top { margin-bottom: 32px; }
+.lh-ba-top .lh-ba-nav { margin: 0 0 8px; flex: none; }
+.lh-ba-btn:disabled { opacity: .35; pointer-events: none; }
+.lh-ba-row li.lh-ba { flex: 0 0 calc((100% - 32px) / 2.5); aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible; background: none; border-radius: 0; }
+.lh-ba-ph { position: relative; margin: 0; }
+.lh-ba-ph img { width: 100%; aspect-ratio: 3 / 4; height: auto; border-radius: var(--lh-r-card); background: var(--lh-stone); }
+.lh-ba-ph figcaption { margin-top: 10px; font-family: var(--lh-display); font-weight: 580; font-size: .875rem; line-height: 1.2; color: var(--lh-ink); }
+.lh-ba-ph:last-child figcaption { color: var(--lh-coral); }
+.lh-ba-bar { position: relative; height: 3px; margin-top: 28px; border-radius: 3px; background: var(--lh-line); overflow: hidden; }
+.lh-ba-bar i { position: absolute; left: 0; top: 0; height: 100%; width: 40%; border-radius: 3px; background: var(--lh-ink); will-change: transform; }
+@media (max-width: 1024px) { .lh-ba-row li.lh-ba { flex-basis: calc((100% - 16px) / 1.6); } }
+@media (max-width: 760px) {
+  .lh-ba-top { margin-bottom: 24px; }
+  .lh-ba-top .lh-ba-nav { display: none; }
+  .lh-ba-row li.lh-ba { flex: 0 0 86%; gap: 6px; }
+  .lh-ba-ph img { border-radius: var(--lh-r-sm, 14px); }
+  .lh-ba-bar { margin-top: 20px; }
+}
+/* pair separation */
+.lh-ba-row { gap: 32px; }
+.lh-ba-row li.lh-ba { flex-basis: calc((100% - 64px) / 2.5); gap: 6px; }
+@media (max-width: 1024px) { .lh-ba-row { gap: 24px; } .lh-ba-row li.lh-ba { flex-basis: calc((100% - 24px) / 1.6); } }
+@media (max-width: 760px) { .lh-ba-row { gap: 20px; } .lh-ba-row li.lh-ba { flex: 0 0 84%; } }
