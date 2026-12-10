@@ -71,9 +71,8 @@
   const pick = (i) => { cards.forEach((c, k) => c.classList.toggle('on', k === i)); tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); }); if (thumb) thumb.style.transform = `translateX(${i * 100}%)`; };
   tabs.forEach((t) => t.addEventListener('click', () => pick(+t.dataset.i))); if (tabs.length) pick(2);
 
-  /* ---------- bento: "included" list cycles the highlight ---------- */
-  const ev = $$('#lhEv li');
-  if (ev.length && !reduce) { let n = 0; setInterval(() => { ev.forEach((l, i) => l.classList.toggle('hi', i === n % ev.length)); n++; }, 1800); }
+  /* ---------- bento: "included" list matches Figma (rows 1, 4, 5 highlighted) ---------- */
+  $$('#lhEv li').forEach((l, i) => l.classList.toggle('hi', i === 0 || i === 3 || i === 4));
 
   /* ---------- FAQ: one open at a time ---------- */
   $$('#lhFaq .lh-q > button').forEach((b) => b.addEventListener('click', () => {

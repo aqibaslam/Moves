@@ -928,3 +928,8 @@
   .lh-hero-media { height: 56%; }
   .lh-hero-media img { object-position: 92% 30%; }
 }
+
+/* Removable card: let the portrait melt into the card (no visible image edge) */
+.lh-bc:nth-child(4) .lh-bc-img img { filter: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+@media (min-width: 1001px) { .lh-bc:nth-child(4) .lh-bc-img { inset: 190px 0 0 0; } .lh-bc:nth-child(4) .lh-bc-img img { object-fit: contain; object-position: center bottom; } }
+@media (min-width: 1001px) { .lh-bc:nth-child(4) .lh-bc-img { inset: 160px -12% 0 -12%; } }
