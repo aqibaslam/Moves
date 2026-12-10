@@ -1023,3 +1023,21 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
 @media (max-width: 760px) {
   .lh-how-media img { width: min(88%, 340px); height: auto; aspect-ratio: 975 / 1300; object-fit: contain; object-position: center top; }
 }
+
+/* mobile "What you get": equal-height cards, text on top, photo fills the rest (never overlaps, any screen height/width) */
+@media (max-width: 760px) {
+  .lh-wyg-grid { align-items: stretch; }
+  .lh-wcard { height: auto; aspect-ratio: auto; min-height: 380px; align-self: stretch; }
+  .lh-wcard .lh-wmedia, .lh-wcard:first-child .lh-wmedia, .lh-wcard:nth-child(2) .lh-wmedia, .lh-wcard--chk .lh-wmedia, .lh-wcard--sup .lh-wmedia {
+    position: relative; inset: auto; flex: 1 1 auto; height: auto; min-height: 180px; margin: 0 -24px -24px; padding: 0;
+  }
+  .lh-wcard .lh-wmedia img { height: 100%; max-height: 100%; width: 100%; object-fit: contain; object-position: center bottom; }
+  .lh-wcard:first-child .lh-wmedia img { object-fit: cover; }
+}
+/* footer: same full width as the CTA box on every screen, never wider than the viewport */
+.lh-ft, .lh-ft-box { max-width: 100%; box-sizing: border-box; }
+.lh-ft-box { width: 100%; }
+@media (max-width: 760px) {
+  .lh-wcard .lh-wmedia, .lh-wcard:first-child .lh-wmedia, .lh-wcard:nth-child(2) .lh-wmedia { flex: 1 1 0; min-height: 200px; }
+  .lh-wcard .lh-wmedia > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
