@@ -948,3 +948,19 @@
   .lh-bc:nth-child(4) .lh-bc-img { inset: 120px 0 0 0; }
   .lh-bc:nth-child(4) .lh-bc-img img { object-fit: contain; object-position: center bottom; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%); mask-image: linear-gradient(180deg, transparent 0, #000 10%); }
 }
+
+/* mobile comparison: heading flows left-aligned; dark card header on one row; light card header centred */
+@media (max-width: 760px) {
+  #lh-cmp-t { text-align: left; font-size: 2rem; }
+  #lh-cmp-t br { display: none; }
+  .lh-cc.is-dark .lh-cc-h { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .lh-cc:not(.is-dark) .lh-cc-h { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .lh-cc:not(.is-dark) .lh-cc-h .lh-tag { align-self: center; }
+  .lh-cc.is-dark .lh-cc-h h3 { font-size: 1.375rem; }
+}
+
+/* final CTA: 10px gutter on all four sides (like the footer); the section above ends 10px before it */
+.lh-fin { padding: 10px !important; }
+main > section:has(+ .lh-fin) { padding-bottom: 10px !important; }
+main > section.lh-fin.lh-fin { padding: 10px !important; }
+footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
