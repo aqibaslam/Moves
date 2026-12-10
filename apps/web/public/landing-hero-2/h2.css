@@ -922,3 +922,9 @@
 
 /* final CTA box: same 10px side gutter as the footer box on desktop */
 @media (min-width: 761px) { .lh-fin { padding-inline: 10px; } }
+
+/* mobile hero: frame the whole face centred like the Figma mobile frame */
+@media (max-width: 760px) {
+  .lh-hero-media { height: 56%; }
+  .lh-hero-media img { object-position: 92% 30%; }
+}
