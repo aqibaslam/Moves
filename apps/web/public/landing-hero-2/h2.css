@@ -912,3 +912,13 @@
 .lh-ba-row li.lh-ba { flex-basis: calc((100% - 64px) / 2.5); gap: 6px; }
 @media (max-width: 1024px) { .lh-ba-row { gap: 24px; } .lh-ba-row li.lh-ba { flex-basis: calc((100% - 24px) / 1.6); } }
 @media (max-width: 760px) { .lh-ba-row { gap: 20px; } .lh-ba-row li.lh-ba { flex: 0 0 84%; } }
+
+/* comparison (desktop): Figma keeps the row text left-aligned with the icon at the right */
+@media (min-width: 861px) {
+  .lh-cc li, .lh-cc li:has(.lh-var) { justify-content: space-between; text-align: left; padding-inline: 0; }
+  .lh-cc li .lh-ic, .lh-cc li .lh-var { position: static; margin-top: 0; transform: none; flex: none; }
+}
+.lh-sigsq { flex: none; width: 70px; height: 24px; color: var(--lh-white); }
+
+/* final CTA box: same 10px side gutter as the footer box on desktop */
+@media (min-width: 761px) { .lh-fin { padding-inline: 10px; } }
