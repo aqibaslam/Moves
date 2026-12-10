@@ -1018,3 +1018,8 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
   background-position: right 4.5px center, right 4.5px center;
   background-size: 11px 11px, 11px 11px;
 }
+
+/* mobile "how it works" phone: show the whole hand and phone (no crop), fading at the wrist like Figma */
+@media (max-width: 760px) {
+  .lh-how-media img { width: min(88%, 340px); height: auto; aspect-ratio: 975 / 1300; object-fit: contain; object-position: center top; }
+}
