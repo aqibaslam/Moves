@@ -49,6 +49,15 @@ const nextConfig: NextConfig = {
 
   // The ads landing page moved from /landing-hero-2 to an SEO-friendly handle.
   // Static assets stay under /landing-hero-2/* and are not affected.
+  async headers() {
+    // Landing assets keep their file names, so cache for a month and let CDN refresh in the background.
+    const cache = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }];
+    return [
+      { source: '/landing-hero-2/fonts/:file*', headers: cache },
+      { source: '/landing-hero-2/img/:file*', headers: cache },
+      { source: '/landing-hero-2/ba/:file*', headers: cache },
+    ];
+  },
   async redirects() {
     return [
       { source: '/landing-hero-2', destination: '/clear-aligners-uk', permanent: true },

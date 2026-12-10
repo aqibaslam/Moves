@@ -30,8 +30,7 @@ export default function LandingHero2Page() {
       <link rel="preload" as="font" type="font/woff2" href="/landing-hero-2/fonts/SeasonMix-SemiBold.woff2" crossOrigin="anonymous" />
       <link rel="preload" as="font" type="font/woff2" href="/landing-hero-2/fonts/SeasonMix-Bold.woff2" crossOrigin="anonymous" />
       <link rel="stylesheet" href="/landing-hero-2/h2.css" />
-      <link rel="preload" as="image" href="/landing-hero-2/img/hero.png" fetchPriority="high" />
-      <link rel="stylesheet" href="/video-slider/video-slider.css" />
+      <link rel="preload" as="image" href="/landing-hero-2/img/hero.webp" type="image/webp" fetchPriority="high" />
       <div id="main" className="lh" dangerouslySetInnerHTML={{ __html: markup }} />
       <Script src="/landing-hero-2/h2.js" strategy="afterInteractive" />
     </>
