@@ -970,3 +970,14 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
   main > section.lh-fin.lh-fin { padding-top: 30px !important; }
   .lh-fin .lh-fin-box { padding-bottom: 42px !important; }
 }
+
+/* MOBILE TIGHTEN: less air above/below each section, even 16px side gutters */
+@media (max-width: 760px) {
+  .lh { --lh-pad: 16px; }
+  main > section:not(.lh-hero):not(.lh-fin):not(.lh-how) { padding-block: 24px !important; }
+  main > section.lh-how { padding-block: 0 !important; }
+  main > section.lh-how .lh-how-in { padding-block: 24px !important; }
+  .lh-head { margin-bottom: 20px !important; }
+  .lh-sec .lh-in, .lh-how-in { padding-inline: 16px; }
+  main > section:not(.lh-hero):not(.lh-fin):not(.lh-how):has(+ .lh-fin) { padding-bottom: 10px !important; }
+}
