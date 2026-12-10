@@ -964,3 +964,9 @@
 main > section:has(+ .lh-fin) { padding-bottom: 10px !important; }
 main > section.lh-fin.lh-fin { padding: 10px !important; }
 footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
+
+/* mobile final CTA: 30px above the box, 10px more room under the note */
+@media (max-width: 760px) {
+  main > section.lh-fin.lh-fin { padding-top: 30px !important; }
+  .lh-fin .lh-fin-box { padding-bottom: 42px !important; }
+}
