@@ -1297,3 +1297,9 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
   .lh .lh-ft-mid p { font-size: 13px; line-height: 19px; font-weight: 400; }
   .lh .lh-tabs button { font-size: 11px; line-height: 13.8px; letter-spacing: 0.5px; font-weight: 600; }
 }
+
+/* footer trust card: Dr Amir's signature replaces the icon (Figma) */
+.lh .lh-ft-sigimg { width: 90px; max-width: 100%; height: auto; opacity: 1; align-self: flex-start; }
+
+/* weights: Season Mix ships as 300 / 420 / 580 / 670 / 780 / 900 faces, so a 400 request would fall to Light. Figma's "Before/After" is the regular face. */
+.lh .lh-ba-ph figcaption { font-weight: 420; }
