@@ -1123,3 +1123,20 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
 @media (max-width: 760px) { .lh-tv { width: 84px; height: 38px; } }
 @media (max-width: 400px) { .lh-tv { width: 72px; height: 32px; } }
 @media (prefers-reduced-motion: reduce) { .lh-tth { transition: none; } .lh-tth .scan { animation: none !important; } .lh-opts.is-idle .lh-tth { animation: none; } .lh-opt::before, .lh-opt .lh-ol { transition: none; } }
+
+/* ===== HOW IT WORKS: sticky stage; scrolling steps through the three photos and texts ===== */
+.lh-how, main > section.lh-how { overflow: clip; height: 250svh; padding: 0 !important; position: relative; }
+.lh-how-stick { position: sticky; top: 0; height: 100svh; min-height: 560px; display: flex; align-items: center; }
+.lh-how .lh-how-in, main > section.lh-how .lh-how-in { width: 100%; height: 100%; min-height: 0; padding-block: 84px 32px !important; align-items: center; }
+.lh-how-card { align-self: center; }
+.lh-how-media { position: relative; width: 100%; height: min(660px, calc(100svh - 150px)); display: block; }
+.lh-how-media img, .lh-how-media:hover img { position: absolute; inset: 0; margin: 0 !important; width: 100% !important; max-width: none; height: 100% !important; aspect-ratio: auto !important; object-fit: contain; object-position: center bottom; opacity: 0; transform: none; animation: none; transition: opacity 520ms ease; }
+.lh-how-media img.on { opacity: 1; }
+.lh-step.on::before { transform: scaleY(1); transition: transform 360ms var(--lh-ease); }
+@media (max-width: 1000px) {
+  .lh-how .lh-how-in, main > section.lh-how .lh-how-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 72px 16px 16px !important; }
+  .lh-how-media { order: -1; height: 100%; min-height: 0; }
+  .lh-how-card { padding: 22px 20px; }
+  .lh-steps { margin: 16px 0 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .lh-how-media img, .lh-step.on::before { transition: none; } }

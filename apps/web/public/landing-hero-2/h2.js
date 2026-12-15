@@ -56,14 +56,16 @@
     });
   }
 
-  /* ---------- how it works: auto-advancing steps ---------- */
-  const steps = $$('#lhSteps .lh-step');
-  if (steps.length) {
-    let cur = 0, timer = 0;
-    const show = (i) => { cur = i; steps.forEach((s, k) => { const on = k === i; s.classList.remove('on'); void s.offsetWidth; s.classList.toggle('on', on); s.setAttribute('aria-selected', on); }); };
-    const auto = () => { clearInterval(timer); if (reduce) return; timer = setInterval(() => show((cur + 1) % steps.length), 5000); };
-    steps.forEach((s, i) => s.addEventListener('click', () => { show(i); auto(); }));
-    const box = $('.lh-how'); if (box && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? auto() : clearInterval(timer)))).observe(box); else auto();
+  /* ---------- how it works: sticky stage, scroll position picks the step ---------- */
+  const steps = $$('#lhSteps .lh-step'), how = $('.lh-how'), howImgs = $$('.lh-how-media img');
+  if (steps.length && how) {
+    let cur = -1;
+    const show = (i) => { if (i === cur) return; cur = i; steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-selected', k === i); }); howImgs.forEach((m, k) => m.classList.toggle('on', k === i)); };
+    const span = () => Math.max(1, how.offsetHeight - innerHeight);
+    let tick = 0;
+    const sync = () => { tick = 0; const p = Math.min(0.9999, Math.max(0, -how.getBoundingClientRect().top / span())); show(Math.floor(p * steps.length)); };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(sync); }, { passive: true }); addEventListener('resize', sync); sync();
+    steps.forEach((s, i) => s.addEventListener('click', () => scrollTo({ top: how.getBoundingClientRect().top + scrollY + ((i + 0.5) / steps.length) * span(), behavior: reduce ? 'auto' : 'smooth' })));
   }
 
   /* ---------- prices: mobile tabs ---------- */
