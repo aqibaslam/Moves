@@ -112,14 +112,54 @@
     ['/booking-v2/styles.v4.css', '/booking-v2/interactions.v5.js?v=4'].forEach((h) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); });
   }, { passive: true, capture: true });
 
-  /* ---------- before/after row: arrows scroll one card, bar tracks position ---------- */
-  const baRow = $('#lhStories'), baThumb = $('#lhBaThumb');
-  const baStep = () => (baRow.querySelector('li') || baRow).getBoundingClientRect().width + parseFloat(getComputedStyle(baRow).columnGap || 16);
-  $$('.lh-ba-btn').forEach((b) => b.addEventListener('click', () => baRow.scrollBy({ left: +b.dataset.dir * baStep(), behavior: 'smooth' })));
-  const baSync = () => {
-    const max = baRow.scrollWidth - baRow.clientWidth, w = baRow.clientWidth / baRow.scrollWidth, p = max > 0 ? baRow.scrollLeft / max : 0;
-    baThumb.style.width = (w * 100) + '%'; baThumb.style.transform = `translateX(${p * (1 / w - 1) * 100}%)`;
-    $$('.lh-ba-btn').forEach((b) => { b.disabled = (+b.dataset.dir < 0 && p <= 0.01) || (+b.dataset.dir > 0 && p >= 0.99); });
-  };
-  baRow.addEventListener('scroll', baSync, { passive: true }); window.addEventListener('resize', baSync); baSync();
+  /* ---------- before/after row: dots follow the swipe position and jump to a pair ---------- */
+  const baRow = $('#lhStories'), baDots = $('#lhBaDots');
+  if (baRow && baDots) {
+    const pairs = $$('li', baRow);
+    pairs.forEach((li, i) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show result ' + (i + 1)); baDots.appendChild(d); d.addEventListener('click', () => baRow.scrollTo({ left: pairs[i].offsetLeft - pairs[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' })); });
+    const dots = $$('button', baDots);
+    const baSync = () => {
+      const max = baRow.scrollWidth - baRow.clientWidth, base = pairs[0].offsetLeft;
+      let best = 0, bd = 1e9;
+      pairs.forEach((li, i) => { const d = Math.abs(li.offsetLeft - base - baRow.scrollLeft); if (d < bd) { bd = d; best = i; } });
+      if (max > 0 && baRow.scrollLeft >= max - 2) best = pairs.length - 1;
+      dots.forEach((d, i) => { d.classList.toggle('on', i === best); d.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+    };
+    baRow.addEventListener('scroll', baSync, { passive: true }); window.addEventListener('resize', baSync); baSync();
+  }
+
+  /* ---------- quiz: line-art teeth that shift on hover / selection (same behaviour as movesuk.com/pages/clear-aligners) ---------- */
+  const qOpts = $('#lhOpts');
+  if (qOpts) {
+    const T = [['c1', 15.3, 13, 17, 24, 1], ['l1', 29.8, 12, 18.5, 21.5, 0], ['i1', 43.3, 16, 16, 26, 0], ['i2', 60.8, 16, 16, 26, 0], ['l2', 78.3, 12, 18.5, 21.5, 0], ['c2', 91.8, 13, 17, 24, 1]];
+    const LOW = [38.5, 49.5, 60.5, 71.5];
+    const C = { drift: { l2: [4, 1.5, 9, 1], c2: [2, 0, 0] }, gaps: { c1: [-3, 0, 0], l1: [-2.2, 0, 0], i1: [-1.6, 0, 0, 1], i2: [1.6, 0, 0, 1], l2: [2.2, 0, 0], c2: [3, 0, 0] }, crowd: { l1: [2.5, 1, -10, 1], i1: [0, 0, -3], i2: [-1.5, 1.5, 7, 1] }, bite: { i1: [0, 0, -3], l2: [-1, 0, 5], low: [-5, -3, 0, 1] }, unsure: {} };
+    const f = (n) => Math.round(n * 10) / 10;
+    const up = (x, m, w, hh, can) => { const y0 = m - 8, y1 = m + hh, t = 0.6, r = 3;
+      return can ? 'M' + f(x) + ' ' + f(y0) + 'H' + f(x + w) + 'L' + f(x + w - t) + ' ' + f(y1 - 6) + 'Q' + f(x + w - 1) + ' ' + f(y1 - 2) + ' ' + f(x + w / 2 + 1) + ' ' + f(y1) + 'Q' + f(x + w / 2) + ' ' + f(y1 + 0.6) + ' ' + f(x + w / 2 - 1) + ' ' + f(y1) + 'Q' + f(x + 1) + ' ' + f(y1 - 2) + ' ' + f(x + t) + ' ' + f(y1 - 6) + 'Z'
+        : 'M' + f(x) + ' ' + f(y0) + 'H' + f(x + w) + 'L' + f(x + w - t) + ' ' + f(y1 - r) + 'Q' + f(x + w - t) + ' ' + f(y1) + ' ' + f(x + w - t - r) + ' ' + f(y1) + 'H' + f(x + t + r) + 'Q' + f(x + t) + ' ' + f(y1) + ' ' + f(x + t) + ' ' + f(y1 - r) + 'Z'; };
+    const lo = (x) => { const y = 36, w = 10, r = 3; return 'M' + x + ' 60V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V60Z'; };
+    const gumLine = 'M15.3 20.5' + T.map((t) => 'L' + f(t[1]) + ' ' + f(t[3] + 3.5) + 'Q' + f(t[1] + t[2] / 2) + ' ' + f(t[3] - 4.5) + ' ' + f(t[1] + t[2]) + ' ' + f(t[3] + 3.5)).join('');
+    const svg = (c) => { const m = C[c] || {}, bite = c === 'bite'; const st = (v) => (v && v[3] ? ' data-hl' : '') + (v ? ' style="--x:' + v[0] + ';--y:' + v[1] + ';--r:' + v[2] + '"' : '');
+      let h = '<svg viewBox="8 4 104 52" preserveAspectRatio="xMaxYMid meet" class="lh-tth' + (c === 'unsure' ? ' is-scan' : '') + '" aria-hidden="true" focusable="false">';
+      if (bite) h += '<g class="tt"' + st(m.low) + '>' + LOW.map((x) => '<path d="' + lo(x) + '"/>').join('') + '</g><path class="gum" d="M0 70V49Q60 58 120 49V70Z"/><path class="gl" d="M30 51.5Q60 56 90 51.5"/>';
+      h += T.map((t) => '<g class="tt"' + st(m[t[0]]) + '><path d="' + up(t[1], t[3], t[2], t[4], t[5]) + '"/></g>').join('');
+      h += '<path class="gum" d="M0 22L' + gumLine.slice(1) + 'L120 22V0H0Z"/><path class="gl" d="' + gumLine + '"/>';
+      if (c === 'unsure') h += '<line class="scan" x1="0" y1="12" x2="0" y2="46"/>';
+      return h + '</svg>'; };
+    const KIND = { refresh: 'drift', lite: 'gaps', core: 'crowd', complete: 'bite', unsure: 'unsure' };
+    $$('.lh-opt', qOpts).forEach((o) => {
+      const old = $('.lh-teeth', o); if (old) old.remove();
+      const t = document.createElement('span'); t.className = 'lh-tv'; t.setAttribute('aria-hidden', 'true');
+      t.innerHTML = svg(KIND[$('input', o).value] || 'unsure'); o.appendChild(t);
+    });
+    // idle: the teeth "breathe" one after another until the visitor interacts; paused while off-screen
+    if (!reduce) {
+      let seen = true, woke = false; const sync = () => qOpts.classList.toggle('is-idle', seen && !woke);
+      const wake = () => { woke = true; sync(); };
+      ['pointerenter', 'focusin', 'change'].forEach((ev) => qOpts.addEventListener(ev, wake, { once: true }));
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(qOpts);
+      sync();
+    }
+  }
 })();

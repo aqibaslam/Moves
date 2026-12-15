@@ -20,6 +20,8 @@
   --lh-ink-2: #14232f;
   --lh-coral: #ed3b44;
   --lh-coral-d: #d92f38;
+  --lh-coral-h: #bc2831; /* button hover */
+  --lh-coral-a: #d3303a; /* button pressed */
   --lh-stone: #edeae6;
   --lh-stone-2: #efeae6;
   --lh-panel: #ece9e6;
@@ -1047,3 +1049,77 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
   .lh-wcard { min-height: 0; aspect-ratio: 303 / 380; }
   .lh-wcard:first-child .lh-wmedia > img { object-fit: contain; object-position: center bottom; }
 }
+
+/* ===== BUTTONS: a plain colour fade, same as movesuk.com/pages/clear-aligners (no slide, lift, sheen or pulse) ===== */
+.lh-btn::before, .lh-btn::after { display: none !important; }
+.lh-btn { overflow: visible; animation: none !important; transform: none !important; transition: background-color 240ms ease, color 240ms ease; --btn-bg-h: var(--lh-coral-h); }
+.lh-btn:not(.lh-btn--nav):not(.lh-btn--ghost), .lh-btn:not(.lh-btn--nav):not(.lh-btn--ghost):hover { box-shadow: none; }
+.lh-btn .lh-btn-arrow { transition: none; transform: none; }
+@media (hover: hover) {
+  .lh-btn:hover { background: var(--btn-bg-h); color: var(--btn-fg); }
+  .lh-btn--nav:hover, .lh-nav .lh-btn--nav:hover { background: var(--lh-white); color: var(--lh-ink); }
+  /* on dark or photographic surfaces the hover goes to white so the button never sinks into the ground */
+  .lh-fin .lh-btn:hover, .lh-ft .lh-btn:hover, .lh-ev .lh-btn:hover, .lh-sticky .lh-btn:hover { background: var(--lh-white); color: var(--lh-ink); }
+}
+.lh-btn:active, .lh-btn:active:hover { background: var(--lh-coral-a); }
+.lh-btn--nav:active { background: var(--lh-white); color: var(--lh-ink); }
+.lh-btn:focus-visible { color: var(--btn-fg); outline: 2px solid var(--lh-ink); outline-offset: 3px; }
+.lh-fin .lh-btn:focus-visible, .lh-ft .lh-btn:focus-visible, .lh-ev .lh-btn:focus-visible, .lh-sticky .lh-btn:focus-visible, .lh-nav .lh-btn:focus-visible, .lh-hero .lh-btn:focus-visible { outline-color: var(--lh-white); }
+@media (prefers-reduced-motion: reduce) { .lh-btn { transition: none; } }
+
+/* ===== HERO point 2 / signature badge ===== */
+.lh-md { display: none; }
+@media (max-width: 760px) { .lh-hd { display: none; } .lh-md { display: inline; } }
+.lh-sigimg { flex: none; width: 96px; height: auto; opacity: .85; }
+
+/* ===== BEFORE / AFTER: dots instead of a bar (latest Figma) ===== */
+.lh-ba-dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 28px; }
+.lh-ba-dots button { position: relative; width: 6px; height: 6px; padding: 0; border: 0; border-radius: 6px; background: rgba(9, 22, 32, 0.35); transition: width 320ms var(--lh-ease), background-color 240ms ease; }
+.lh-ba-dots button::after { content: ''; position: absolute; inset: -19px -4px; }
+.lh-ba-dots button.on { width: 20px; background: var(--lh-ink); }
+.lh-ba-dots button:focus-visible { outline: 2px solid var(--lh-ink); outline-offset: 3px; }
+@media (max-width: 760px) { .lh-ba-dots { margin-top: 20px; } }
+@media (prefers-reduced-motion: reduce) { .lh-ba-dots button { transition: none; } }
+
+/* ===== QUIZ options: animated line-art teeth + hairline marker (behaviour taken from movesuk.com/pages/clear-aligners) ===== */
+@property --k { syntax: '<number>'; inherits: true; initial-value: 1; }
+.lh-opt { transition: color 180ms ease; }
+.lh-opt .lh-ol::before { display: none; }
+.lh-opt .lh-ol { gap: 0; transition: transform 360ms var(--lh-ease); }
+.lh-opt::before { content: ''; position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: var(--lh-ink); transition: width 360ms var(--lh-ease), background-color 200ms ease; pointer-events: none; }
+.lh-opt:has(input:checked)::before { width: 24px; background: var(--lh-ink); }
+.lh-opt:has(input:checked) .lh-ol { transform: translateX(36px); }
+.lh-opt:active .lh-ol { transform: translateX(30px); }
+@media (hover: hover) {
+  .lh-opt:hover::before { width: 14px; background: var(--lh-soft); }
+  .lh-opt:hover .lh-ol { transform: translateX(24px); }
+  .lh-opt:has(input:checked):hover::before { width: 24px; background: var(--lh-ink); }
+  .lh-opt:has(input:checked):hover .lh-ol { transform: translateX(36px); }
+}
+.lh-tv { display: block; flex: none; width: 120px; height: 52px; }
+.lh-tth { display: block; width: 100%; height: 100%; overflow: visible; --k: .55; color: var(--lh-muted); transition: --k 1000ms var(--lh-ease), color 300ms ease; }
+.lh-tth .tt { transform: translate(calc(var(--k) * var(--x, 0) * 1px), calc(var(--k) * var(--y, 0) * 1px)) rotate(calc(var(--k) * var(--r, 0) * 1deg)); transform-box: fill-box; transform-origin: 50% 0; }
+.lh-tth .tt path { fill: var(--lh-white); stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill 500ms ease; }
+.lh-tth .gum { fill: var(--lh-panel); }
+.lh-tth .gl { fill: none; stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.lh-tth.is-scan .tt path { stroke-dasharray: 1.6 2.2; }
+.lh-tth .scan { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; }
+.lh-opt:has(input:checked) .lh-tth { --k: 1; color: var(--lh-ink); }
+.lh-opt:has(input:checked) .lh-tth .tt path, .lh-opt:has(input:checked) .lh-tth .gl { stroke-width: 1.4; }
+.lh-opt:has(input:checked) .is-scan .scan { opacity: 1; animation: lh-fxscan 2.8s var(--lh-ease) infinite; }
+@keyframes lh-fxscan { 0%, 100% { transform: translateX(14px); } 50% { transform: translateX(106px); } }
+@keyframes lh-fxbreathe { 0%, 28%, 100% { --k: .55; } 12% { --k: 1; } }
+.lh-opts.is-idle .lh-tth { animation: lh-fxbreathe 7s var(--lh-ease) infinite; }
+.lh-opts.is-idle .lh-opt:nth-of-type(2) .lh-tth { animation-delay: 1.4s; }
+.lh-opts.is-idle .lh-opt:nth-of-type(3) .lh-tth { animation-delay: 2.8s; }
+.lh-opts.is-idle .lh-opt:nth-of-type(4) .lh-tth { animation-delay: 4.2s; }
+.lh-opts.is-idle .lh-opt:nth-of-type(5) .lh-tth { animation-delay: 5.6s; }
+.lh-opt:has(input:checked) .tt[data-hl] path { fill: color-mix(in oklch, var(--lh-ink) 14%, var(--lh-white)); }
+@media (hover: hover) {
+  .lh-opt:hover .lh-tth { --k: 1; color: var(--lh-ink); }
+  .lh-opt:hover .tt[data-hl] path { fill: color-mix(in oklch, var(--lh-ink) 14%, var(--lh-white)); }
+}
+.lh-opts.is-idle .tt[data-hl] path { fill: color-mix(in oklch, var(--lh-ink) 14%, var(--lh-white)); }
+@media (max-width: 760px) { .lh-tv { width: 84px; height: 38px; } }
+@media (max-width: 400px) { .lh-tv { width: 72px; height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .lh-tth { transition: none; } .lh-tth .scan { animation: none !important; } .lh-opts.is-idle .lh-tth { animation: none; } .lh-opt::before, .lh-opt .lh-ol { transition: none; } }
