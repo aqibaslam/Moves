@@ -1259,3 +1259,41 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
   .lh .lh-ft-trust li { font-weight: 400; line-height: 14px; }
   .lh .lh-copy { font-size: 13px; line-height: 19px; }
 }
+
+/* ===== SPACING between eyebrow / heading / subheading / paragraph: matched to the Figma text positions ===== */
+.lh .lh-eyebrow { margin-bottom: 20px; line-height: 15px; }
+.lh .lh-fin .lh-eyebrow { margin-bottom: 14px; }
+/* hero */
+.lh .lh-hero h1 { margin-top: 6px; }
+.lh .lh-hero-sub { margin-top: 2px; }
+/* quiz */
+.lh .lh-qq { margin-bottom: 31px; }
+.lh .lh-qfoot { margin-top: 6px; }
+/* FAQ: 73px rows, 12px between a question and its answer, 22px of air under each answer */
+.lh .lh-q > button { padding-top: 22px; padding-bottom: 22px; min-height: 0; }
+.lh .lh-q.open > button { padding-bottom: 12px; }
+.lh .lh-qa p { padding: 0 0 22px; }
+.lh .lh-faq-l .lh-lede { margin-top: 16px; max-width: 480px; }
+/* "Every Move includes" items */
+.lh .lh-incl li { font-size: 13px; line-height: 16.2px; font-weight: 400; }
+/* bento badge copy */
+.lh .lh-badge > span:not(.lh-ok):not(.lh-bi), .lh .lh-badge > span:not(.lh-ok):not(.lh-bi) { font-size: 13px; line-height: 14.3px; font-weight: 400; }
+.lh .lh-badge b { font-size: 15px; line-height: 16.5px; font-weight: 700; }
+@media (max-width: 760px) {
+  .lh .lh-eyebrow { margin-bottom: 16px; }
+  .lh .lh-fin .lh-eyebrow { margin-bottom: 14px; }
+  .lh .lh-hero-sub { margin-top: -6px; }
+  .lh .lh-points { margin-top: -2px; gap: 10px; }
+  .lh .lh-cta-row { margin-top: 6px; }
+  .lh .lh-hero-copy { padding-bottom: 96px; }
+  .lh .lh-qq { margin-bottom: 8px; }
+  .lh .lh-qfoot { margin-top: 2px; }
+  .lh .lh-faq-l .lh-lede { margin-top: 14px; max-width: none; }
+  .lh .lh-qa p { padding-right: 40px; }
+  .lh .lh-incl li { font-size: 12px; line-height: 15px; }
+  .lh #lhResN { font-family: var(--lh-body) !important; font-size: 26px; line-height: 30px; letter-spacing: -0.5px; }
+  .lh .lh-pc-price > b { font-size: 36px; line-height: 40px; }
+  .lh .lh-cmp .lh-h2, .lh #lh-cmp-t { font-size: 36px; line-height: 40px; }
+  .lh .lh-ft-mid p { font-size: 13px; line-height: 19px; font-weight: 400; }
+  .lh .lh-tabs button { font-size: 11px; line-height: 13.8px; letter-spacing: 0.5px; font-weight: 600; }
+}
