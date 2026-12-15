@@ -1140,3 +1140,6 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
   .lh-steps { margin: 16px 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .lh-how-media img, .lh-step.on::before { transition: none; } }
+
+/* price cards + "Every Move includes": no box shadow (flat, as in Figma) */
+.lh-pc, .lh-pc.is-dark, .lh-pc:hover, .lh-pc.is-dark:hover, .lh-incl { box-shadow: none !important; }
