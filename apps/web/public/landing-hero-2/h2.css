@@ -1143,3 +1143,119 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
 
 /* price cards + "Every Move includes": no box shadow (flat, as in Figma) */
 .lh-pc, .lh-pc.is-dark, .lh-pc:hover, .lh-pc.is-dark:hover, .lh-incl { box-shadow: none !important; }
+
+/* ===== TYPOGRAPHY: matches the latest Figma text styles =====
+   Season Mix = display headings only. Funnel Sans = all other text.
+   Instrument Sans / Urbanist appear in Figma in a few places and are used there too. */
+@font-face { font-family: 'Funnel Sans'; src: url('/landing-hero-2/fonts/FunnelSans-var.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/landing-hero-2/fonts/InstrumentSans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Urbanist'; src: url('/landing-hero-2/fonts/Urbanist-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+.lh { --lh-body: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --lh-inst: 'Instrument Sans', 'Funnel Sans', system-ui, sans-serif; font-weight: 400; }
+.lh, .lh *, .lh button, .lh input { font-family: var(--lh-body) !important; }
+.lh .lh-hero h1, .lh h2, .lh .lh-pc-price > b, .lh .lh-ba-ph figcaption, .lh #lhResP, .lh .lh-logo, .lh .lh-cc-h h3 { font-family: 'Season Mix', var(--lh-display) !important; }
+.lh .lh-proof, .lh .lh-proof span, .lh .lh-pc-d, .lh .lh-pc-m, .lh .lh-bubby { font-family: var(--lh-inst) !important; }
+.lh #lhResN { font-family: 'Urbanist', var(--lh-body) !important; }
+
+/* shared */
+.lh .lh-eyebrow, .lh .lh-qtop span:first-child { font-size: 11px; line-height: 15px; font-weight: 500; letter-spacing: 1.54px; text-transform: uppercase; }
+.lh .lh-pill { font-size: 13px; line-height: 16px; font-weight: 600; }
+.lh .lh-btn { font-size: 16px; line-height: 16px; font-weight: 700; letter-spacing: -0.1px; }
+.lh .lh-btn--nav, .lh .lh-btn--sm { font-size: 14px; line-height: 14px; font-weight: 500; }
+.lh .lh-proof, .lh .lh-proof b { font-size: 14px; line-height: 18px; font-weight: 400; }
+.lh .lh-fin-card .lh-proof { font-size: 13px; line-height: 13px; }
+
+/* hero */
+.lh .lh-hero h1 { font-weight: 420; font-size: 68px; line-height: 72px; letter-spacing: -1.9px; }
+.lh .lh-hero-sub { font-size: 16px; line-height: 24px; font-weight: 500; }
+.lh .lh-points li { font-size: 16px; line-height: 22px; font-weight: 600; }
+.lh .lh-strip li { font-size: 17px; line-height: 17px; font-weight: 500; }
+
+/* section headings */
+.lh .lh-h2, .lh .lh-fin h2, .lh #lh-how-t { font-size: 56px; line-height: 60px; font-weight: 420; letter-spacing: -1.6px; }
+.lh .lh-ba-ph figcaption { font-size: 14px; line-height: 16.8px; font-weight: 400; }
+
+/* quiz */
+.lh .lh-qtop span:last-child { font-size: 13px; line-height: 19px; font-weight: 400; }
+.lh .lh-qq { font-family: 'Season Mix', var(--lh-display) !important; font-size: 32px; line-height: 37px; font-weight: 420; letter-spacing: -0.64px; }
+.lh .lh-opt { font-weight: 400; } .lh .lh-ol { font-size: 16px; line-height: 22.4px; font-weight: 400; } .lh .lh-opt:has(input:checked) .lh-ol { font-weight: 500; }
+.lh #lhResK { font-size: 11px; line-height: 15px; font-weight: 500; letter-spacing: 1.54px; text-transform: uppercase; }
+.lh #lhResN { font-size: 38px; line-height: 38px; font-weight: 400; letter-spacing: -1.1px; }
+.lh #lhResP { font-size: 56px; line-height: 60px; font-weight: 420; letter-spacing: -1.6px; }
+.lh .lh-qfoot p { font-size: 13px; line-height: 19px; font-weight: 400; }
+
+/* what you get */
+.lh .lh-wk { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; }
+.lh .lh-wt { font-size: 22px; line-height: 25px; font-weight: 400; letter-spacing: -0.5px; }
+.lh .lh-app { font-size: 15px; line-height: 15px; font-weight: 400; letter-spacing: 0.5px; }
+.lh .lh-chip { font-size: 13px; line-height: 16px; font-weight: 500; }
+.lh .lh-bub { font-size: 13px; line-height: 18px; font-weight: 400; }
+.lh .lh-bubby, .lh .lh-bubby b { font-size: 11px; line-height: 14px; font-weight: 400; }
+
+/* how it works */
+.lh .lh-step-h { font-size: 22px; line-height: 25px; font-weight: 400; letter-spacing: -0.5px; }
+.lh .lh-step.on .lh-step-h { font-size: 26px; line-height: 30px; }
+.lh .lh-step-h b { font-size: 15px; line-height: 15px; font-weight: 700; letter-spacing: 0; }
+.lh .lh-step-b > p { font-size: 16px; line-height: 24px; font-weight: 400; }
+
+/* prices */
+.lh .lh-pc-k { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 1.3px; }
+.lh .lh-pc h3 { font-size: 22px; line-height: 26px; font-weight: 400; letter-spacing: -0.4px; }
+.lh .lh-pc-d { font-size: 12.5px; line-height: 18px; font-weight: 400; } .lh .lh-pc-d b { font-weight: 700; }
+.lh .lh-pc-price > b { font-size: 34px; line-height: 38px; font-weight: 580; letter-spacing: -0.6px; }
+.lh .lh-pc-price s { font-size: 13px; line-height: 16.2px; font-weight: 400; }
+.lh .lh-save { font-size: 8.5px; line-height: 10.6px; font-weight: 700; letter-spacing: 0.4px; }
+.lh .lh-pc-m { font-size: 12px; line-height: 17px; font-weight: 400; } .lh .lh-pc-m b { font-weight: 700; }
+.lh .lh-pc-f { font-size: 10.5px; line-height: 13.1px; font-weight: 500; }
+.lh .lh-incl > b { font-size: 15px; line-height: 18.8px; font-weight: 500; }
+.lh .lh-pr-foot span { font-size: 12px; line-height: 15px; font-weight: 400; }
+
+/* comparison */
+.lh .lh-tag { font-size: 13px; line-height: 13px; font-weight: 500; }
+.lh .lh-cc li { font-size: 18px; line-height: 21.6px; font-weight: 500; }
+.lh .lh-cc-h h3 { font-size: 30px; line-height: 33px; font-weight: 420; letter-spacing: -0.6px; }
+.lh .lh-cc.is-dark .lh-cc-h h3 { letter-spacing: 3.92px; }
+.lh .lh-var { font-size: 15px; line-height: 15px; font-weight: 500; }
+
+/* four things */
+.lh .lh-lede { font-size: 16px; line-height: 24px; font-weight: 400; }
+.lh .lh-bc h3 { font-family: 'Season Mix', var(--lh-display) !important; font-size: 30px; line-height: 33px; font-weight: 420; letter-spacing: -0.6px; }
+.lh .lh-bc > p { font-size: 15px; line-height: 22px; font-weight: 400; }
+.lh .lh-badge b { font-size: 15px; line-height: 16.5px; font-weight: 700; }
+.lh .lh-badge span span { font-size: 13px; line-height: 14.3px; font-weight: 400; }
+.lh .lh-ev small { font-size: 13px; line-height: 13px; font-weight: 500; letter-spacing: 1.4px; }
+.lh .lh-ev li { font-size: 15px; line-height: 15px; font-weight: 500; letter-spacing: 0.4px; }
+.lh .lh-ev .lh-from { font-size: 13px; line-height: 18px; font-weight: 400; }
+
+/* faq */
+.lh .lh-q > button { font-size: 18px; line-height: 28px; font-weight: 500; }
+.lh .lh-qa p { font-size: 15px; line-height: 23px; font-weight: 400; }
+
+/* final CTA + footer */
+.lh .lh-fin-note { font-size: 13px; line-height: 19px; font-weight: 400; }
+.lh .lh-ft-top small { font-size: 11px; line-height: 15px; font-weight: 500; letter-spacing: 1.54px; text-transform: uppercase; }
+.lh .lh-ft-top nav a { font-size: 15px; line-height: 23px; font-weight: 400; }
+.lh .lh-copy { font-size: 16px; line-height: 19px; font-weight: 400; }
+.lh .lh-ft-mid p { font-size: 16px; line-height: 19px; font-weight: 500; }
+.lh .lh-ft-trust li { font-size: 12px; line-height: 16px; font-weight: 500; }
+.lh .lh-ft-bot p { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.5px; }
+
+/* mobile (Figma 390) */
+@media (max-width: 760px) {
+  .lh .lh-hero h1 { font-size: 44px; line-height: 46px; letter-spacing: -1.3px; }
+  .lh .lh-h2, .lh .lh-fin h2, .lh #lh-how-t { font-size: 36px; line-height: 40px; letter-spacing: -1px; }
+  .lh .lh-hero-sub { font-weight: 400; }
+  .lh .lh-points li { font-size: 15px; }
+  .lh .lh-strip li { font-size: 14px; line-height: 17px; }
+  .lh .lh-qq { font-family: var(--lh-body) !important; font-size: 26px; line-height: 30px; font-weight: 400; letter-spacing: -0.5px; }
+  .lh #lhResP { font-size: 40px; line-height: 42.9px; letter-spacing: -1.14px; }
+  .lh .lh-pc h3 { font-size: 24px; line-height: 28px; }
+  .lh .lh-pc-k { font-size: 12px; line-height: 15px; letter-spacing: 1px; }
+  .lh .lh-incl > b { font-size: 14px; line-height: 17.5px; }
+  .lh .lh-pr-foot span { font-size: 11px; line-height: 13.8px; }
+  .lh .lh-cc li { font-size: 15px; line-height: 21.6px; }
+  .lh .lh-var { font-size: 13px; line-height: 15px; }
+  .lh .lh-lede { font-size: 15px; line-height: 22px; }
+  .lh .lh-bc h3 { font-family: var(--lh-body) !important; font-size: 26px; line-height: 28.6px; font-weight: 400; letter-spacing: -0.52px; }
+  .lh .lh-ft-trust li { font-weight: 400; line-height: 14px; }
+  .lh .lh-copy { font-size: 13px; line-height: 19px; }
+}
