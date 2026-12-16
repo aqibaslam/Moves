@@ -43,6 +43,9 @@ function isGateExempt(pathname: string): boolean {
     pathname === '/bf-sale-pdp' ||
     pathname === '/landing-hero-2' ||
     pathname === '/clear-aligners-uk' ||
+    // Crawlers must be able to read these without the review password.
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml' ||
     pathname.startsWith('/landing-hero-2/') ||
     pathname === '/aligner-lander' ||
     pathname === '/black-friday' ||
