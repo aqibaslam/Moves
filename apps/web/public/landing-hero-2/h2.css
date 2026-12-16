@@ -1521,3 +1521,23 @@ main > section#faq { padding-block: 0 80px !important; }
   .lh .lh-bc:nth-child(1) .lh-bc-img img { width: 86%; }
   .lh .lh-bc:nth-child(2) .lh-bc-img img { width: 70%; }
 }
+
+/* before/after captions: bold, as they render in Figma */
+.lh .lh-ba-ph figcaption { font-weight: 670; }
+
+/* ===== DESKTOP IMAGES: sizes and positions from the Figma desktop frame; nothing is cropped except where Figma clips the same way ===== */
+@media (min-width: 1001px) {
+  /* What you get: aligner 323 x 274 along the card bottom-left; Dr Amir on the phone 208 x 322 */
+  .lh .lh-wcard:nth-child(1) .lh-wmedia, .lh .lh-wcard:nth-child(2) .lh-wmedia { position: absolute; inset: 0; height: auto; display: block; padding: 0; }
+  .lh .lh-wcard:nth-child(1) .lh-wmedia img { position: absolute; left: 0; bottom: 0; width: 323px; max-width: none; height: 274px; object-fit: cover; object-position: left bottom; }
+  .lh .lh-wcard:nth-child(2) .lh-wmedia img { position: absolute; left: 20px; bottom: -18px; width: 208px; max-width: none; height: 322px; object-fit: contain; object-position: center bottom; }
+  /* How it works: card 500 wide on the left, phone photo 399 x 532 centred in a 440 x 532 frame on the right */
+  .lh .lh-how-in { grid-template-columns: 500px minmax(0, 1fr); }
+  .lh .lh-how-media { width: 440px; justify-self: end; height: min(532px, calc(100svh - 150px)); }
+  .lh .lh-how-media img, .lh .lh-how-media:hover img { object-fit: contain !important; object-position: 50% 100% !important; }
+  /* bento: hand 362 x 420 and Dr Amir 309 x 468 stand on the card bottom; woman photo 509 wide in a 509 x 432 frame */
+  .lh .lh-bc:nth-child(1) .lh-bc-img { inset: auto 0 0 0; height: 420px; justify-content: center; }
+  .lh .lh-bc:nth-child(1) .lh-bc-img img { width: 362px; max-width: 100%; height: 420px; object-fit: contain; object-position: center bottom; }
+  .lh .lh-bc:nth-child(4) .lh-bc-img { inset: auto 0 0 0; height: 432px; overflow: hidden; display: block; }
+  .lh .lh-bc:nth-child(4) .lh-bc-img img { width: 100%; max-width: 100%; height: auto; object-fit: contain; object-position: top; }
+}
