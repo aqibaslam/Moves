@@ -1454,3 +1454,9 @@ main > section.lh-fin.lh-fin { padding-top: 0 !important; }
 .lh .lh-logo img { display: block; width: 118px; height: auto; }
 .lh .lh-logo--ft img { width: 134px; }
 @media (max-width: 760px) { .lh .lh-logo img { width: 98px; } .lh .lh-logo--ft img { width: 134px; } }
+
+/* quiz photo on mobile: 350 x 260 frame like Figma, framed so the whole head and face show (never cut at the top) */
+@media (max-width: 900px) {
+  .lh .lh-quiz-photo { aspect-ratio: 350 / 260; min-height: 0; max-height: 300px; }
+  .lh .lh-quiz-photo img { object-fit: cover; object-position: 50% 8%; }
+}
