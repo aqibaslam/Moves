@@ -1323,3 +1323,44 @@ body, body button, body a, body strong, body span { font-family: 'Funnel Sans', 
 @media (prefers-reduced-motion: reduce) { .lh .lh-ba-img img { transition: none; } .lh .lh-ba-ph:hover .lh-ba-img img { transform: none !important; } }
 /* captions: Season Mix Medium, the regular face reads too light at 14px */
 .lh .lh-ba-ph figcaption { font-weight: 580; }
+
+/* FAQ icon: inline SVG plus that turns into a cross when open (replaces the gradient drawing) */
+.lh .lh-q > button, .lh .lh-q.open > button { background: none !important; padding-right: 0; }
+.lh .lh-q > button .lh-ico { width: 16px; height: 16px; flex: none; transition: transform var(--lh-t-base) var(--lh-ease); }
+.lh .lh-q.open > button .lh-ico { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .lh .lh-q > button .lh-ico { transition: none; } }
+
+/* bento "Dentist-led": cut-out sized like Figma (aspect 309 x 468, centred, standing on the card bottom) */
+.lh .lh-bc:nth-child(2) .lh-bc-img { justify-content: center; }
+.lh .lh-bc:nth-child(2) .lh-bc-img img { height: 100%; width: auto; max-width: 100%; aspect-ratio: 309 / 468; object-fit: cover; object-position: center top; }
+@media (max-width: 760px) { .lh .lh-bc:nth-child(2) .lh-bc-img { inset: 144px 0 0 0; } }
+
+/* How it works: the sticky stage never clips its content on short screens */
+.lh .lh-how-stick { min-height: 640px; }
+.lh .lh-how .lh-how-in, .lh main > section.lh-how .lh-how-in { padding-block: 84px 40px !important; }
+
+/* FAQ -> final CTA spacing: Figma gives the FAQ 80px of bottom padding (56px on mobile) and the CTA box no top padding */
+main > section#faq { padding-bottom: 80px !important; }
+main > section.lh-fin.lh-fin { padding-top: 0 !important; }
+@media (max-width: 760px) { main > section#faq { padding-bottom: 56px !important; } }
+
+/* How it works on short desktop windows: tighten the card so it and the photo both stay inside the pinned stage */
+@media (min-width: 1001px) and (max-height: 760px) {
+  .lh .lh-how .lh-how-in, .lh main > section.lh-how .lh-how-in { padding-block: 68px 20px !important; }
+  .lh .lh-how-card { padding: 26px 40px; }
+  .lh .lh-how-card .lh-steps { margin-top: 20px; margin-bottom: 20px; }
+  .lh .lh-how-media { height: min(660px, calc(100svh - 100px)); }
+}
+
+/* signature: the real Figma font (Mrs Saint Delafield), as text */
+@font-face { font-family: 'Mrs Saint Delafield'; src: url('/landing-hero-2/fonts/MrsSaintDelafield.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+.lh .lh-sig { font-family: 'Mrs Saint Delafield', cursive !important; font-weight: 400; font-size: 22px; line-height: 20px; color: var(--lh-white); white-space: nowrap; flex: none; display: inline-block; }
+.lh .lh-bc .lh-sig { line-height: 34px; }
+.lh .lh-ft-sig { align-self: flex-start; }
+@media (max-width: 760px) { .lh .lh-ft-sig { font-size: 20px; } }
+/* footer text colours as in Figma */
+.lh .lh-ft-top small { color: rgba(255, 255, 255, 0.55); opacity: 1; }
+.lh .lh-ft-top nav a { color: rgba(255, 255, 255, 0.9); }
+.lh .lh-ft-mid p:first-child, .lh .lh-ft-mid .lh-copy { color: rgba(255, 255, 255, 0.72); }
+.lh .lh-ft-mid p + p { color: rgba(255, 255, 255, 0.6); }
+.lh .lh-ft-trust li { color: rgba(255, 255, 255, 0.82); }
