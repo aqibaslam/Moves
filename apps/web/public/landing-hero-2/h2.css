@@ -1314,3 +1314,12 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
 /* the cookie banner and skip link sit outside .lh: same family */
 body, body button, body a, body strong, body span { font-family: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
 [class*="MetaPixel-module"], [class*="MetaPixel-module"] * { font-family: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+
+/* before/after photos: slow zoom on hover, clipped to the rounded card */
+.lh .lh-ba-img { display: block; overflow: hidden; border-radius: var(--lh-r-card); }
+.lh .lh-ba-img img { display: block; transition: transform 900ms var(--lh-ease); will-change: transform; }
+@media (hover: hover) { .lh .lh-ba-ph:hover .lh-ba-img img { transform: scale(1.06) !important; } }
+@media (max-width: 760px) { .lh .lh-ba-img { border-radius: var(--lh-r-sm, 14px); } }
+@media (prefers-reduced-motion: reduce) { .lh .lh-ba-img img { transition: none; } .lh .lh-ba-ph:hover .lh-ba-img img { transform: none !important; } }
+/* captions: Season Mix Medium, the regular face reads too light at 14px */
+.lh .lh-ba-ph figcaption { font-weight: 580; }
