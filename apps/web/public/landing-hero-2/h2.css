@@ -1392,3 +1392,59 @@ main > section.lh-fin.lh-fin { padding-top: 0 !important; }
   .lh .lh-how-card { padding: 28px 20px; align-self: stretch; }
 }
 @media (max-width: 760px) { .lh .lh-bc--blue { min-height: 560px; } }
+
+/* mobile How it works: photos fill the full card width (they were letterboxed into a narrow strip) */
+@media (max-width: 760px) {
+  .lh .lh-how-media { height: 400px; border-radius: var(--lh-r-card); overflow: hidden; }
+  .lh .lh-how-media img, .lh .lh-how-media:hover img { object-fit: cover !important; object-position: 50% 15% !important; }
+  .lh .lh-how-media img:nth-child(2) { object-position: 50% 0% !important; }
+  .lh .lh-how-media img:nth-child(3) { object-position: 50% 30% !important; }
+}
+
+/* What you get on mobile: cards are 280 x 440 in Figma (height follows width, nothing clips or scrolls inside the row) */
+@media (max-width: 760px) {
+  .lh .lh-wyg-grid { overflow-y: hidden; overscroll-behavior-x: contain; padding-block: 0; }
+  .lh .lh-wcard { flex: 0 0 72%; aspect-ratio: 280 / 440; height: auto; min-height: 0; }
+}
+@media (max-width: 760px) { .lh .lh-wcard { flex: 0 0 min(280px, 80%); } }
+
+/* ===== MOBILE SCROLL PERFORMANCE (Android + iOS): nothing that repaints or blurs while the page scrolls ===== */
+@media (max-width: 900px) {
+  /* backdrop blur is the biggest cause of janky scrolling on phones: use solid translucent fills instead */
+  .lh-nav.is-solid { background: rgba(9, 22, 32, 0.94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lh-strip, .lh-badge, .lh-ev, .lh-fin-card, .lh-play, .lh-glass, .lh-gl { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .lh-badge, .lh-glass { background: rgba(60, 64, 68, 0.78); }
+  .lh-ev { background: rgba(9, 22, 32, 0.55); }
+  .lh-fin-card { background: rgba(9, 22, 32, 0.5); }
+  /* no always-running decorative animations (the hero marquee stays, and pauses off-screen) */
+  .lh-bc--blue .lh-bc-bg img { animation: none; transform: none; }
+  .lh-btn[data-pulse], .lh-btn::after, .lh-play::after, .lh-headset { animation: none !important; }
+  /* no blend modes or filters on scrolling images (the photos with transparency do not need them) */
+  .lh .lh-bc .lh-bc-img img { mix-blend-mode: normal; filter: none; }
+  .lh .lh-ba-img img { will-change: auto; }
+  /* skip rendering sections far from the viewport */
+  main > section.lh-sec:not(#quiz):not(.lh-stories), main > section#faq { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+  main > section[aria-labelledby="lh-wyg-t"] { contain-intrinsic-size: auto 668px; }
+  main > section#prices { contain-intrinsic-size: auto 859px; }
+  main > section[aria-labelledby="lh-cmp-t"] { contain-intrinsic-size: auto 1192px; }
+  main > section[aria-labelledby="lh-4-t"] { contain-intrinsic-size: auto 2169px; }
+  main > section#faq { contain-intrinsic-size: auto 1012px; }
+  /* touch rows: native momentum, vertical page scroll stays free */
+  .lh-ba-row, .lh-wyg-grid { -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+  html { scroll-behavior: auto; }
+}
+/* sideways rows never scroll vertically inside (that made the card text jump up on phones) */
+.lh .lh-ba-row, .lh .lh-wyg-grid { overflow-y: hidden; }
+.lh .lh-wcard { overflow: hidden; scroll-margin: 0; }
+
+/* small phones: bento photo area starts below the text (flow layout, never a fixed offset), so wrapped text can't sit on the photo */
+@media (max-width: 760px) {
+  .lh .lh-bc:not(.lh-bc--blue) { display: flex; flex-direction: column; }
+  .lh .lh-bc:not(.lh-bc--blue) .lh-bc-img, .lh .lh-bc:nth-child(1) .lh-bc-img, .lh .lh-bc:nth-child(2) .lh-bc-img, .lh .lh-bc:nth-child(4) .lh-bc-img {
+    position: relative; inset: auto; flex: 1 1 auto; height: auto; min-height: 250px; margin-top: 12px; display: block;
+  }
+  .lh .lh-bc:not(.lh-bc--blue) .lh-bc-img img { position: absolute; left: 50%; bottom: 0; top: auto; transform: translateX(-50%); height: 100%; max-height: 100%; }
+  .lh .lh-bc:nth-child(1) .lh-bc-img img { width: 74%; }
+  .lh .lh-bc:nth-child(2) .lh-bc-img img { width: 56%; aspect-ratio: auto; }
+  .lh .lh-bc:nth-child(4) .lh-bc-img img { width: 100%; }
+}
