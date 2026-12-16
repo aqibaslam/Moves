@@ -1448,3 +1448,9 @@ main > section.lh-fin.lh-fin { padding-top: 0 !important; }
   .lh .lh-bc:nth-child(2) .lh-bc-img img { width: 56%; aspect-ratio: auto; }
   .lh .lh-bc:nth-child(4) .lh-bc-img img { width: 100%; }
 }
+
+/* the MOVES logo is the brand artwork (SVG), never live text: sizes from Figma (nav 98 on mobile, footer 134) */
+.lh .lh-logo { display: inline-flex; align-items: center; line-height: 0; letter-spacing: 0; }
+.lh .lh-logo img { display: block; width: 118px; height: auto; }
+.lh .lh-logo--ft img { width: 134px; }
+@media (max-width: 760px) { .lh .lh-logo img { width: 98px; } .lh .lh-logo--ft img { width: 134px; } }
