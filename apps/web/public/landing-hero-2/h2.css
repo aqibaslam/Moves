@@ -1308,3 +1308,9 @@ footer.lh-ft.lh-ft, .lh-ft.lh-ft { padding: 0 10px 10px !important; }
 .lh .lh-ft-box { padding-inline: max(70px, calc((100% - var(--lh-max)) / 2)); }
 @media (max-width: 900px) { .lh .lh-ft-box { padding-inline: 24px; } }
 @media (max-width: 760px) { .lh .lh-ft-box { padding-inline: 20px; } }
+
+/* fonts: the design uses three families only, Season Mix, Season Mix-TRIAL (same face) and Funnel Sans */
+.lh .lh-proof, .lh .lh-proof span, .lh .lh-pc-d, .lh .lh-pc-m, .lh .lh-bubby, .lh #lhResN { font-family: var(--lh-body) !important; }
+/* the cookie banner and skip link sit outside .lh: same family */
+body, body button, body a, body strong, body span { font-family: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+[class*="MetaPixel-module"], [class*="MetaPixel-module"] * { font-family: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
