@@ -63,9 +63,10 @@
     const show = (i) => { if (i === cur) return; cur = i; steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-selected', k === i); }); howImgs.forEach((m, k) => m.classList.toggle('on', k === i)); };
     const span = () => Math.max(1, how.offsetHeight - innerHeight);
     let tick = 0;
-    const sync = () => { tick = 0; const p = Math.min(0.9999, Math.max(0, -how.getBoundingClientRect().top / span())); show(Math.floor(p * steps.length)); };
+    const mob = () => matchMedia('(max-width: 760px)').matches;
+    const sync = () => { tick = 0; if (mob()) { if (cur < 0) show(0); return; } const p = Math.min(0.9999, Math.max(0, -how.getBoundingClientRect().top / span())); show(Math.floor(p * steps.length)); };
     addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(sync); }, { passive: true }); addEventListener('resize', sync); sync();
-    steps.forEach((s, i) => s.addEventListener('click', () => scrollTo({ top: how.getBoundingClientRect().top + scrollY + ((i + 0.5) / steps.length) * span(), behavior: reduce ? 'auto' : 'smooth' })));
+    steps.forEach((s, i) => s.addEventListener('click', () => mob() ? show(i) : scrollTo({ top: how.getBoundingClientRect().top + scrollY + ((i + 0.5) / steps.length) * span(), behavior: reduce ? 'auto' : 'smooth' })));
   }
 
   /* ---------- prices: mobile tabs ---------- */

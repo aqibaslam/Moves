@@ -1471,3 +1471,53 @@ main > section.lh-fin.lh-fin { padding-top: 0 !important; }
   .lh .lh-wcard--sup .lh-bub--me { align-self: flex-end; }
   .lh .lh-wcard--sup .lh-bub--them, .lh .lh-wcard--sup .lh-bubby { align-self: flex-start; }
 }
+
+/* ===== SECTION PADDING: top / bottom per section, taken from the Figma frames ===== */
+/* desktop: stories 80/80, quiz 0/0, what you get 80/80, prices 80/40, comparison 80/80, four things 40/80, FAQ 0/80 */
+main > section.lh-sec.lh-sec.lh-sec.lh-sec.lh-stories { padding-block: 80px 80px !important; }
+main > section#quiz { padding-block: 0 !important; }
+main > section.lh-sec.lh-sec.lh-sec.lh-sec[aria-labelledby="lh-wyg-t"] { padding-block: 80px 80px !important; }
+main > section#prices { padding-block: 80px 40px !important; }
+main > section.lh-sec.lh-sec.lh-sec.lh-sec[aria-labelledby="lh-cmp-t"] { padding-block: 80px 80px !important; }
+main > section.lh-sec.lh-sec.lh-sec.lh-sec[aria-labelledby="lh-4-t"] { padding-block: 40px 80px !important; }
+main > section#faq { padding-block: 0 80px !important; }
+/* mobile: 56 everywhere, prices 56/24, four things 28/56, FAQ 0/56 */
+@media (max-width: 760px) {
+  main > section.lh-sec.lh-sec.lh-sec.lh-sec.lh-stories, main > section.lh-sec.lh-sec.lh-sec.lh-sec[aria-labelledby="lh-wyg-t"], main > section.lh-sec.lh-sec.lh-sec.lh-sec[aria-labelledby="lh-cmp-t"] { padding-block: 56px 56px !important; }
+  main > section#quiz { padding-block: 0 !important; }
+  main > section#prices { padding-block: 56px 24px !important; }
+  main > section.lh-sec.lh-sec.lh-sec.lh-sec[aria-labelledby="lh-4-t"] { padding-block: 28px 56px !important; }
+  main > section#faq { padding-block: 0 56px !important; }
+}
+
+/* mobile How it works: compact card so the photo gets as much height as possible (the sticky CTA bar hides while this section is pinned) */
+@media (max-width: 760px) {
+  .lh .lh-how .lh-how-in, .lh main > section.lh-how .lh-how-in { padding: 64px 20px 12px !important; gap: 8px; }
+  .lh .lh-how-card { padding: 16px 20px; }
+  .lh .lh-how-card .lh-eyebrow { margin-bottom: 10px; }
+  .lh .lh-how-card #lh-how-t, .lh .lh-how-card .lh-h2 { font-size: 30px; line-height: 34px; letter-spacing: -0.8px; }
+  .lh .lh-how-card .lh-steps { margin: 10px 0 12px; }
+  .lh .lh-how-card .lh-btn { min-height: 44px; padding-block: 12px; }
+}
+
+/* ===== mobile How it works = Figma: 350 x 360 photo above the card, normal page flow (tap a step to change photo and text) ===== */
+@media (max-width: 760px) {
+  .lh .lh-how, .lh main > section.lh-how, main > section.lh-how { height: auto !important; overflow: visible; padding-block: 56px !important; }
+  .lh .lh-how-stick { position: static; height: auto; min-height: 0; display: block; }
+  .lh .lh-how .lh-how-in, .lh main > section.lh-how .lh-how-in { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 16px; padding: 0 20px !important; align-items: start; }
+  .lh .lh-how-media { order: -1; height: 360px; min-height: 0; overflow: visible; }
+  .lh .lh-how-media img, .lh .lh-how-media:hover img { object-fit: contain !important; object-position: 50% 100% !important; }
+  .lh .lh-how-card { padding: 28px 20px; align-self: stretch; }
+  .lh .lh-how-card .lh-eyebrow { margin-bottom: 16px; }
+  .lh .lh-how-card #lh-how-t, .lh .lh-how-card .lh-h2 { font-size: 36px; line-height: 40px; letter-spacing: -1px; }
+  .lh .lh-how-card .lh-steps { margin: 28px 0 32px; }
+  .lh .lh-how-card .lh-btn { min-height: 52px; }
+}
+@media (max-width: 760px) { .lh .lh-how-card { padding: 29px 20px; } .lh .lh-how-card .lh-steps { margin: 28px 0 28px; } }
+
+/* mobile bento: the cut-out photos are never cropped (hand and doctor sit whole, bottom-centred in their area) */
+@media (max-width: 760px) {
+  .lh .lh-bc:nth-child(1) .lh-bc-img img, .lh .lh-bc:nth-child(2) .lh-bc-img img { width: 100%; max-width: 100%; object-fit: contain; object-position: 50% 100%; }
+  .lh .lh-bc:nth-child(1) .lh-bc-img img { width: 86%; }
+  .lh .lh-bc:nth-child(2) .lh-bc-img img { width: 70%; }
+}
