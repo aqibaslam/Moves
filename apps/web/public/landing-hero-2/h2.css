@@ -1541,3 +1541,19 @@ main > section#faq { padding-block: 0 80px !important; }
   .lh .lh-bc:nth-child(4) .lh-bc-img { inset: auto 0 0 0; height: 432px; overflow: hidden; display: block; }
   .lh .lh-bc:nth-child(4) .lh-bc-img img { width: 100%; max-width: 100%; height: auto; object-fit: contain; object-position: top; }
 }
+
+/* ===== price cards: everything included, stacked under each package with its value ===== */
+.lh .lh-stack { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--lh-line); }
+.lh .lh-stack > p { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; }
+.lh .lh-stack ul { display: grid; gap: 10px; margin-top: 12px; }
+.lh .lh-stack li { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; }
+.lh .lh-stack .lh-tick { flex: none; width: 18px; height: 18px; }
+.lh .lh-stack .lh-tick svg { width: 10px; height: 10px; }
+.lh .lh-stack-v { margin-left: auto; white-space: nowrap; }
+.lh .lh-stack-v s { opacity: 0.55; margin-right: 4px; }
+.lh .lh-stack-v b { font-weight: 700; }
+.lh .lh-stack > p.lh-stack-t { margin-top: 14px; font-size: 13px; line-height: 18px; letter-spacing: 0; text-transform: none; }
+.lh .is-dark .lh-stack { border-color: rgba(255, 255, 255, 0.18); }
+.lh .is-dark .lh-stack .lh-tick { background: var(--lh-white); color: var(--lh-ink); }
+.lh .is-dark .lh-stack .lh-tick svg { stroke: var(--lh-ink); }
+@media (max-width: 900px) { .lh main > section#prices, .lh #prices { contain-intrinsic-size: auto 1120px; } }
