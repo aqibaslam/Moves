@@ -1557,3 +1557,6 @@ main > section#faq { padding-block: 0 80px !important; }
 .lh .is-dark .lh-stack .lh-tick { background: var(--lh-white); color: var(--lh-ink); }
 .lh .is-dark .lh-stack .lh-tick svg { stroke: var(--lh-ink); }
 @media (max-width: 900px) { .lh main > section#prices, .lh #prices { contain-intrinsic-size: auto 1120px; } }
+
+/* finance wording is supplied as 4x PNG artwork */
+.lh .lh-fin-img { display: block; max-width: 100%; height: auto; }
