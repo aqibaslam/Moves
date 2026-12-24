@@ -97,6 +97,23 @@ export function MetaPixel() {
     return () => window.removeEventListener(CONSENT_EVENT, onConsent);
   }, [datasetId]);
 
+  // "Lead" when a consenting visitor presses a book button, on every page that
+  // carries the Pixel. Listens on window in the capture phase so page scripts
+  // that take over the click cannot swallow it. Once per page view.
+  useEffect(() => {
+    let sent = false;
+    const onBookClick = (event: MouseEvent) => {
+      const win = window as MetaWindow;
+      if (sent || !win.__movesMetaInitialized || !win.fbq) return;
+      if (location.pathname === '/book' || !(event.target instanceof Element)) return;
+      if (!event.target.closest('[data-book], a[href="/book"], a[href^="/book?"]')) return;
+      sent = true;
+      win.fbq('track', 'Lead', { content_name: 'Book a free consultation' });
+    };
+    window.addEventListener('click', onBookClick, true);
+    return () => window.removeEventListener('click', onBookClick, true);
+  }, []);
+
   if (choice !== null) return null;
 
   const choose = (next: ConsentChoice) => {
