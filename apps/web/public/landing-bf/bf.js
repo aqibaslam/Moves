@@ -73,7 +73,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // fast booking: once the page is idle, warm the booking step in the background, so /book opens with its times
 // already loaded (the free times are kept for 2 minutes in this tab; /book refreshes them quietly anyway)
 (()=>{let done=false;const warm=()=>{if(done)return;done=true;
- ['/booking-v2/styles.v4.css','/booking-v2/interactions.v5.js?v=4'].forEach(h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)});
+ ['/booking-v2/styles.v4.css','/booking-v2/interactions.v5.js?v=5'].forEach(h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)});
  fetch('/api/booking/slots',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok)try{sessionStorage.setItem('mv-slots',JSON.stringify({t:Date.now(),d}))}catch(x){}}).catch(()=>{})};
  const idle=window.requestIdleCallback||(f=>setTimeout(f,2500));
  if(document.readyState==='complete')idle(warm,{timeout:4000});else addEventListener('load',()=>idle(warm,{timeout:4000}),{once:true});

@@ -112,7 +112,7 @@
   let warmed = false;
   document.addEventListener('pointerdown', (e) => {
     if (warmed || !(e.target.closest && e.target.closest('[data-book]'))) return; warmed = true;
-    ['/booking-v2/styles.v4.css', '/booking-v2/interactions.v5.js?v=4'].forEach((h) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); });
+    ['/booking-v2/styles.v4.css', '/booking-v2/interactions.v5.js?v=5'].forEach((h) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); });
   }, { passive: true, capture: true });
 
   /* ---------- before/after row: dots follow the swipe position and jump to a pair ---------- */

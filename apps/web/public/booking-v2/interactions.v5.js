@@ -133,6 +133,7 @@
       if (joinUrl) $('joinC').addEventListener('click', () => track('consultation_joined', { source:'booking_confirmation' }), { once:true });
       try { sessionStorage.removeItem('mv-bk'); } catch (err) {}
       track('booking_confirmed', { appointment_id:data.confirmation.appointmentId, slot_start:data.confirmation.startISO, stub:!!data.confirmation.stub, utm_source:attribution.utmSource, utm_campaign:attribution.utmCampaign, landing_page_variant:attribution.landingPageVariant });
+      sendMeta('track', 'Lead', { content_name:'Book a free consultation' }, { eventID:data.confirmation.appointmentId });
       sendMeta('track', 'Schedule', { content_name:'Free video consultation' }, { eventID:data.confirmation.appointmentId });
       $('mc').dataset.t = st.getTime(); tick(); try { sessionStorage.removeItem("mv-slots"); } catch (e) {} step(3);
     } catch (err) { let m = $('form').querySelector('.submit-error'); if (!m) { m = document.createElement('p'); m.className = 'msg submit-error'; m.setAttribute('role','alert'); $('go2').before(m); } m.textContent = err.message || 'Something went wrong booking your call. Please try again.'; }
