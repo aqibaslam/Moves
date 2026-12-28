@@ -37,7 +37,7 @@
       book_view: ['BookingView', { landing_page_variant: detail.landing_page_variant || attribution.landingPageVariant }],
       slot_selected: ['BookingSlotSelected', {}],
       details_submitted: ['BookingDetailsSubmitted', {}],
-      booking_confirmed: ['confirm', {}],
+      booking_confirmed: ['BookingConfirm', {}],
       calendar_added: ['ConsultationCalendarAdded', { provider: detail.provider || '' }],
       consultation_joined: ['ConsultationJoined', { source: detail.source || '' }],
       wallet_add_started: ['WalletAddStarted', { provider: detail.provider || '' }],
