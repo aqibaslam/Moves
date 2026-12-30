@@ -81,10 +81,18 @@ export type BookingDetails = z.infer<typeof bookingDetailsSchema>;
 export const bookingSubmitSchema = bookingDetailsSchema.extend({
   slotStart: z.string().datetime({ offset: true, message: 'Please choose a time slot' }),
   timezone: z.string().min(1).default('Europe/London'),
+  /** Opportunity created at the first step; re-checked server-side before use. */
+  opportunityId: z.string().trim().max(64).regex(/^[A-Za-z0-9]*$/).optional().or(z.literal('')),
   consent: z.boolean().refine((v) => v === true, 'Please accept the terms to continue'),
   trackingConsent: z.boolean().optional().default(false),
 });
 export type BookingSubmit = z.infer<typeof bookingSubmitSchema>;
+
+/** Step 1 alone — saved to the CRM before a time is chosen. */
+export const bookingLeadSchema = bookingDetailsSchema
+  .omit({ age: true, referralCode: true, note: true, concern: true })
+  .extend({ trackingConsent: z.boolean().optional().default(false) });
+export type BookingLead = z.infer<typeof bookingLeadSchema>;
 
 /** A single bookable time within a day. Labels are pre-formatted server-side
  *  in the clinic timezone so the client never has to reason about zones. */

@@ -16,6 +16,7 @@ import {
   CONSULT_MINUTES,
   type AvailabilityDay,
   type BookingConfirmation,
+  type BookingLead,
   type BookingSubmit,
   type SlotTime,
 } from './types';
@@ -536,12 +537,6 @@ async function upsertContact(input: BookingSubmit): Promise<string> {
       email: input.email,
       phone: normalisePhone(input.phone),
       source: input.utmSource ? `MOVES paid landing · ${input.utmSource}` : 'MOVES website consultation',
-      tags: [
-        'consultation-lead',
-        input.utmSource ? 'paid-landing' : 'website',
-        ...(input.trackingConsent ? ['meta-consented'] : []),
-        ...offerTags(input.offer),
-      ],
       customFields,
     }),
   });
@@ -551,7 +546,202 @@ async function upsertContact(input: BookingSubmit): Promise<string> {
   const data = (await res.json()) as { contact?: { id?: string }; id?: string };
   const id = data.contact?.id ?? data.id;
   if (!id) throw new Error('GHL contact upsert returned no id');
+  // Added, not sent with the upsert: upsert `tags` would replace every tag on the contact.
+  // Best-effort, so a tag failure never blocks the appointment.
+  try {
+    await addContactTags(id, [
+      'consultation-lead',
+      input.utmSource ? 'paid-landing' : 'website',
+      ...(input.trackingConsent ? ['meta-consented'] : []),
+      ...offerTags(input.offer),
+    ]);
+    await removeContactTags(id, [BOOKING_STARTED_TAG]);
+  } catch (err) {
+    console.error('[booking] contact tagging failed', err);
+  }
   return id;
+}
+
+// ── Opportunities (MOVES — Consultation pipeline) ────────────────────────────
+
+const OPPORTUNITY_API_VERSION = '2021-07-28';
+const PIPELINE_NAME = 'MOVES — Consultation';
+const STAGE_STARTED = 'Booking started';
+const STAGE_BOOKED = 'Booked';
+const BOOKING_STARTED_TAG = 'booking-started';
+
+interface Pipeline {
+  id: string;
+  startedStageId: string;
+  bookedStageId: string;
+}
+
+let pipelineCache: Pipeline | null = null;
+
+/** Match names whatever dash or spacing was typed in the CRM. */
+function sameName(a: string, b: string): boolean {
+  const clean = (v: string) =>
+    v.toLowerCase().replace(/[\u2012-\u2015-]/g, '-').replace(/\s+/g, ' ').trim();
+  return clean(a) === clean(b);
+}
+
+async function opportunityRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, {
+    ...init,
+    headers: { ...headers(), Version: OPPORTUNITY_API_VERSION },
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    throw new Error(`GHL opportunity request failed: ${res.status} ${await safeText(res)}`);
+  }
+  return (await res.json()) as T;
+}
+
+async function getPipeline(): Promise<Pipeline> {
+  if (pipelineCache) return pipelineCache;
+  const { locationId } = config();
+  const data = await opportunityRequest<{
+    pipelines?: Array<{ id: string; name: string; stages?: Array<{ id: string; name: string }> }>;
+  }>(`/opportunities/pipelines?locationId=${encodeURIComponent(locationId!)}`);
+  const pipeline = data.pipelines?.find((p) => sameName(p.name, PIPELINE_NAME));
+  const started = pipeline?.stages?.find((s) => sameName(s.name, STAGE_STARTED));
+  const booked = pipeline?.stages?.find((s) => sameName(s.name, STAGE_BOOKED));
+  if (!pipeline || !started || !booked) {
+    throw new Error(
+      `GHL pipeline "${PIPELINE_NAME}" needs stages "${STAGE_STARTED}" and "${STAGE_BOOKED}"`,
+    );
+  }
+  pipelineCache = { id: pipeline.id, startedStageId: started.id, bookedStageId: booked.id };
+  return pipelineCache;
+}
+
+async function findOpenOpportunity(contactId: string, pipelineId: string): Promise<string | null> {
+  const { locationId } = config();
+  const query = new URLSearchParams({
+    location_id: locationId!,
+    contact_id: contactId,
+    pipeline_id: pipelineId,
+    status: 'open',
+  });
+  const data = await opportunityRequest<{ opportunities?: Array<{ id: string }> }>(
+    `/opportunities/search?${query}`,
+  );
+  return data.opportunities?.[0]?.id ?? null;
+}
+
+async function createOpportunity(
+  contactId: string,
+  name: string,
+  pipelineId: string,
+  pipelineStageId: string,
+): Promise<string> {
+  const { locationId } = config();
+  const data = await opportunityRequest<{ opportunity?: { id?: string }; id?: string }>(
+    '/opportunities/',
+    {
+      method: 'POST',
+      body: JSON.stringify({ locationId, pipelineId, pipelineStageId, contactId, name, status: 'open' }),
+    },
+  );
+  const id = data.opportunity?.id ?? data.id;
+  if (!id) throw new Error('GHL opportunity create returned no id');
+  return id;
+}
+
+/** True when `id` is an opportunity of this contact in this pipeline. */
+async function ownsOpportunity(id: string, contactId: string, pipelineId: string): Promise<boolean> {
+  try {
+    const data = await opportunityRequest<{
+      opportunity?: { contactId?: string; pipelineId?: string };
+    }>(`/opportunities/${encodeURIComponent(id)}`);
+    return data.opportunity?.contactId === contactId && data.opportunity?.pipelineId === pipelineId;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Save a lead before the booking is finished: create or update the contact, then
+ * make sure it has one open opportunity in the consultation pipeline. An existing
+ * one is reused as it is, so it is never moved back a stage.
+ */
+export async function saveBookingLead(
+  input: BookingLead,
+): Promise<{ stub: boolean; opportunityId?: string }> {
+  const { locationId, live } = config();
+  if (!live) return { stub: true };
+
+  const customFields = [
+    field(CONTACT_FIELDS.landingPageVariant, input.landingPageVariant),
+    field(CONTACT_FIELDS.utmSource, input.utmSource),
+    field(CONTACT_FIELDS.utmMedium, input.utmMedium),
+    field(CONTACT_FIELDS.utmCampaign, input.utmCampaign),
+    field(CONTACT_FIELDS.utmContent, input.utmContent),
+    field(CONTACT_FIELDS.utmTerm, input.utmTerm),
+    field(CONTACT_FIELDS.fbclid, input.fbclid),
+    optionalField(OPTIONAL_META_FIELDS.fbc(), input.fbc),
+    optionalField(OPTIONAL_META_FIELDS.fbp(), input.fbp),
+    optionalField(OPTIONAL_META_FIELDS.sourceUrl(), input.eventSourceUrl),
+  ].filter((value): value is { id: string; field_value: string } => Boolean(value));
+
+  const res = await fetchWithRetry(`${BASE}/contacts/upsert`, {
+    method: 'POST',
+    headers: headers(),
+    cache: 'no-store',
+    body: JSON.stringify({
+      locationId,
+      firstName: input.firstName,
+      lastName: input.lastName,
+      email: input.email,
+      phone: normalisePhone(input.phone),
+      source: input.utmSource ? `MOVES paid landing · ${input.utmSource}` : 'MOVES website consultation',
+      customFields,
+    }),
+  });
+  if (!res.ok) throw new Error(`GHL lead upsert failed: ${res.status} ${await safeText(res)}`);
+  const data = (await res.json()) as { contact?: { id?: string }; id?: string };
+  const contactId = data.contact?.id ?? data.id;
+  if (!contactId) throw new Error('GHL lead upsert returned no id');
+
+  const pipeline = await getPipeline();
+  const existing = await findOpenOpportunity(contactId, pipeline.id);
+  if (existing) return { stub: false, opportunityId: existing };
+
+  await addContactTags(contactId, [BOOKING_STARTED_TAG]).catch((err) =>
+    console.error('[booking] booking-started tag failed', err),
+  );
+  const opportunityId = await createOpportunity(
+    contactId,
+    `${input.firstName} ${input.lastName}`.trim(),
+    pipeline.id,
+    pipeline.startedStageId,
+  );
+  return { stub: false, opportunityId };
+}
+
+/**
+ * Move the lead's opportunity to "Booked" once the appointment exists. Prefers the
+ * one created at the first step, then any open one, and only then creates one.
+ */
+export async function markOpportunityBooked(
+  contactId: string,
+  name: string,
+  hintId?: string,
+): Promise<void> {
+  if (!config().live) return;
+  const pipeline = await getPipeline();
+  const id =
+    hintId && (await ownsOpportunity(hintId, contactId, pipeline.id))
+      ? hintId
+      : await findOpenOpportunity(contactId, pipeline.id);
+  if (!id) {
+    await createOpportunity(contactId, name, pipeline.id, pipeline.bookedStageId);
+    return;
+  }
+  await opportunityRequest(`/opportunities/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: JSON.stringify({ pipelineId: pipeline.id, pipelineStageId: pipeline.bookedStageId }),
+  });
 }
 
 function optionalField(

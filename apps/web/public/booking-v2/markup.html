@@ -4,13 +4,32 @@
   <section class="pk" aria-labelledby="ttl">
     <div class="top">
       <span class="lg"><img src="/results-a/assets/logos/moves-logo-ink.svg" alt="MOVES"></span>
-      <div class="prog" id="prog" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
+      <div class="prog" id="prog" role="img" aria-label="Step 1 of 4"><i class="on"></i><i></i><i></i><i></i></div>
       <a class="x label" href="/clear-aligners-results-a?results=a" id="backA">Back</a>
     </div>
 
-    <div class="stage s1" id="s1">
+    <div class="stage s2" id="s0">
       <p class="kick label"><i aria-hidden="true"></i>Free video consultation · 45 min</p>
-      <h1 id="ttl">When suits<br>you?</h1>
+      <h1 id="ttl0" tabindex="-1">Who’s making<br>the Move?</h1>
+      <p class="told" id="told" hidden></p>
+      <form id="form0" novalidate autocomplete="on">
+        <div class="fl">
+          <div class="f"><label class="label" for="fn">First name</label><input id="fn" name="given-name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
+          <div class="f"><label class="label" for="ln">Last name</label><input id="ln" name="family-name" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
+          <div class="f w"><label class="label" for="em">Email</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required><span class="hint">Your Google Meet link goes here.</span><span class="msg" aria-live="polite"></span></div>
+          <div class="f w"><label class="label" for="ph">Mobile</label><input id="ph" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
+        </div>
+        <div class="go is-ready" id="go0">
+          <p><span>Free · No obligation</span><b>Next: your time</b></p>
+          <button type="submit" class="btn">Continue</button>
+        </div>
+        <p class="legal">When you continue, we save your name, email and mobile, even if you don’t finish booking. We may email or call you about your consultation. See our <a href="/privacy-policy" target="_blank" rel="noreferrer">privacy notice</a>.</p>
+      </form>
+    </div>
+
+    <div class="stage s1" id="s1" hidden>
+      <p class="kick label"><i aria-hidden="true"></i>Free video consultation · 45 min</p>
+      <h1 id="ttl" tabindex="-1">When suits<br>you?</h1>
 
       <div class="days" id="days" role="tablist" aria-label="Day"></div>
       <div class="times" id="times" role="tabpanel" aria-live="polite"></div>
@@ -24,15 +43,10 @@
 
     <div class="stage s2" id="s2" hidden>
       <button type="button" class="held" id="held" aria-label="Change your time"><span class="label">Your call</span><b id="heldT"></b><span class="chg">Change</span></button>
-      <h1 id="ttl2" tabindex="-1">Who’s making<br>the Move?</h1>
-      <p class="told" id="told" hidden></p>
+      <h1 id="ttl2" tabindex="-1">One last<br>thing.</h1>
       <form id="form" novalidate autocomplete="on">
         <div class="fl">
-          <div class="f"><label class="label" for="fn">First name</label><input id="fn" name="given-name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
-          <div class="f"><label class="label" for="ln">Last name</label><input id="ln" name="family-name" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
-          <div class="f w"><label class="label" for="em">Email</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required><span class="hint">Your Google Meet link goes here.</span><span class="msg" aria-live="polite"></span></div>
-          <div class="f m"><label class="label" for="ph">Mobile</label><input id="ph" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
-          <div class="f a"><label class="label" for="ag">Age</label><input id="ag" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" required><span class="msg" aria-live="polite"></span></div>
+          <div class="f w"><label class="label" for="ag">Age</label><input id="ag" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" required><span class="msg" aria-live="polite"></span></div>
           <p class="u18" id="u18" hidden>Under 18? A parent or guardian joins the call.</p>
         </div>
         <div class="more"><button type="button" id="addCode">Have a referral code?</button><button type="button" id="addNote">Add a note for your expert</button></div>
@@ -42,7 +56,7 @@
           <p><span>Free · No obligation</span><b id="go2T"></b></p>
           <button type="submit" class="btn">Confirm my call</button>
         </div>
-        <p class="legal">By confirming, you agree to our <a href="/terms" target="_blank" rel="noreferrer">terms</a> and <a href="/privacy-policy" target="_blank" rel="noreferrer">privacy notice</a>. We only contact you about your consultation.</p>
+        <p class="legal">By confirming, you agree to our <a href="/terms" target="_blank" rel="noreferrer">terms</a> and <a href="/privacy-policy" target="_blank" rel="noreferrer">privacy notice</a>.</p>
         </form>
     </div>
     <div class="stage s3" id="s3" hidden>

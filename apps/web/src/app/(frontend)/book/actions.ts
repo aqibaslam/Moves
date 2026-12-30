@@ -4,7 +4,13 @@ import config from '@payload-config';
 import { getPayload } from 'payload';
 import { headers } from 'next/headers';
 import { after } from 'next/server';
-import { createBooking, getFreeSlots, isBookingConflict, isLive } from '@/lib/booking/ghl';
+import {
+  createBooking,
+  getFreeSlots,
+  isBookingConflict,
+  isLive,
+  markOpportunityBooked,
+} from '@/lib/booking/ghl';
 import { sendMetaSchedule } from '@/lib/analytics/meta';
 import { walletAvailability } from '@/lib/wallet/config';
 import { recordWalletBooking, walletStorageConfigured } from '@/lib/wallet/storage';
@@ -119,7 +125,17 @@ export async function createBookingAction(input: unknown): Promise<CreateBooking
       const postBooking = await Promise.allSettled([
         recordConsultation(parsed.data, confirmation),
         sendMetaSchedule({ confirmation, booking: parsed.data, clientIp, clientUserAgent }),
+        confirmation.contactId
+          ? markOpportunityBooked(
+              confirmation.contactId,
+              `${parsed.data.firstName} ${parsed.data.lastName}`.trim(),
+              parsed.data.opportunityId || undefined,
+            )
+          : Promise.resolve(),
       ]);
+      if (postBooking[2].status === 'rejected') {
+        console.error('[booking] opportunity move to Booked failed', postBooking[2].reason);
+      }
       if (postBooking[1].status === 'rejected') {
         console.error('[booking] Meta CAPI Schedule failed', postBooking[1].reason);
       } else if (postBooking[1].value) {
