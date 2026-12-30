@@ -92,7 +92,7 @@ export function proxy(request: NextRequest) {
   }
 
   /*
-   * The public home entry remains the signup experience. Preserve campaign
+   * The public home entry is the clear aligners landing page. Preserve campaign
    * query parameters when redirecting so acquisition attribution is not lost.
    * After signup, the customer cookie allows the intended welcome return.
    */
@@ -100,7 +100,7 @@ export function proxy(request: NextRequest) {
     const justSignedUp = request.nextUrl.searchParams.get('welcome') === '1' && Boolean(request.cookies.get(CUSTOMER_COOKIE));
     if (!justSignedUp) {
       const to = request.nextUrl.clone();
-      to.pathname = '/signup';
+      to.pathname = '/clear-aligners-uk';
       return NextResponse.redirect(to);
     }
   }
