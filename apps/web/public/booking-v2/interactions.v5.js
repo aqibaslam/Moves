@@ -77,7 +77,6 @@
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || 'Availability unavailable');
       try { sessionStorage.setItem('mv-slots', JSON.stringify({ t: Date.now(), d: data })); } catch (e) {}
-      if (shown && !$('s2').hidden) return; // already on the last step: keep what the visitor chose (a taken slot is caught on submit)
       applySlots(data, shown);
     } catch (err) { if (!shown) { $('days').innerHTML = ''; $('times').innerHTML = '<p class="none" style="color:var(--m60)">We couldn’t load available times. Please refresh and try again.</p>'; } }
   }
@@ -87,19 +86,16 @@
   let fx = new URLSearchParams(location.search).get('fx'); try { fx = fx || localStorage.getItem('mv-fx'); } catch (e) {}
   if (fx && FX[fx]) { $('told').hidden = false; $('told').innerHTML = '<span class="label">You told us</span> ' + FX[fx] + '. We’ll start there.'; }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 0 contact details, 1 time, 2 age and confirm, 3 booked
+  // 0 details, 1 time and confirm, 2 booked
   const step = n => {
-    [0, 1, 2, 3].forEach(i => { $('s' + i).hidden = i !== n; }); document.body.classList.toggle('is-done', n === 3); $('backA').style.visibility = n === 3 ? 'hidden' : '';
-    [...$('prog').children].forEach((b, i) => b.classList.toggle('on', i <= n)); $('prog').setAttribute('aria-label', 'Step ' + (n + 1) + ' of 4');
-    $('capK').textContent = n < 2 ? 'First Movers' : n === 2 ? 'Almost there' : 'Booked';
-    $('capT').textContent = n < 2 ? 'In treatment now. Your call is the first move.' : n === 2 ? 'One more detail, then your call is booked.' : 'You’re one of the first Movers.';
-    if (n === 2) { const t = dayName(D[S.di], S.di) + ', ' + S.m.label; $('heldT').textContent = t; $('go2T').textContent = t; }
+    ['s0', 's1', 's3'].forEach((id, i) => { $(id).hidden = i !== n; }); document.body.classList.toggle('is-done', n === 2); $('backA').style.visibility = n === 2 ? 'hidden' : '';
+    [...$('prog').children].forEach((b, i) => b.classList.toggle('on', i <= n)); $('prog').setAttribute('aria-label', 'Step ' + (n + 1) + ' of 3');
+    $('capK').textContent = n < 2 ? 'First Movers' : 'Booked';
+    $('capT').textContent = n < 2 ? 'In treatment now. Your call is the first move.' : 'You’re one of the first Movers.';
     scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
-    setTimeout(() => $(['ttl0', 'ttl', 'ttl2', 'ttl3'][n]).focus({ preventScroll: true }), 60);
+    setTimeout(() => $(['ttl0', 'ttl', 'ttl3'][n]).focus({ preventScroll: true }), 60);
   };
-  $('goB').addEventListener('click', () => { if (S.m !== null) step(2); });
-  $('held').addEventListener('click', () => step(1));
-  $('backA').addEventListener('click', e => { if (!$('s1').hidden) { e.preventDefault(); step(0); } else if (!$('s2').hidden) { e.preventDefault(); step(1); } });
+  $('backA').addEventListener('click', e => { if (!$('s1').hidden) { e.preventDefault(); step(0); } });
   $('addCode').addEventListener('click', e => { e.currentTarget.hidden = true; $('codeF').hidden = false; $('rc').focus(); });
   $('addNote').addEventListener('click', e => { e.currentTarget.hidden = true; $('noteF').hidden = false; $('nt').focus(); });
   const R = {
@@ -111,7 +107,7 @@
   };
   const chk = id => { const el = $(id), m = R[id](el.value), f = el.closest('.f'); f.classList.toggle('bad', !!m); f.classList.toggle('ok', !m); f.querySelector('.msg').textContent = m; el.setAttribute('aria-invalid', String(!!m)); return !m; };
   Object.keys(R).forEach(id => { $(id).addEventListener('blur', () => { if ($(id).value) chk(id); }); $(id).addEventListener('input', () => { if ($(id).closest('.f').classList.contains('bad')) chk(id); if (id === 'ag') { $('ag').value = $('ag').value.replace(/\D/g, ''); const n = +$('ag').value; $('u18').hidden = !(n >= 15 && n < 18); } }); });
-  $('form0').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const ids = ['fn','ln','em','ph'], i = ids.indexOf(e.target.id); if (i > -1 && i < ids.length - 1) { e.preventDefault(); $(ids[i + 1]).focus(); } } });
+  $('form0').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const ids = ['fn','ln','em','ph','ag'], i = ids.indexOf(e.target.id); if (i > -1 && i < ids.length - 1) { e.preventDefault(); $(ids[i + 1]).focus(); } } });
   const invalid = ids => { const bad = ids.filter(id => !chk(id)); if (bad.length) { track('booking_validation_error', { fields:bad }); $(bad[0]).focus(); } return bad.length > 0; };
   const contact = () => ({ firstName:$('fn').value.trim(), lastName:$('ln').value.trim(), email:$('em').value.trim(), phone:$('ph').value.trim() });
   // Save the lead as soon as the visitor continues. It never holds them up: the
@@ -126,10 +122,9 @@
       .then(data => data.opportunityId || '')
       .catch(() => { leadKey = ''; return ''; });
   };
-  $('form0').addEventListener('submit', e => { e.preventDefault(); if (invalid(['fn','ln','em','ph'])) return; saveLead(); step(1); });
-  $('form').addEventListener('submit', async e => { e.preventDefault(); if (invalid(['fn','ln','em','ph'])) { step(0); return; } if (invalid(['ag'])) return;
-    if (!S.m) { step(1); return; }
-    const submit = $('go2').querySelector('.btn'), original = submit.textContent; submit.disabled = true; submit.textContent = 'Booking…';
+  $('form0').addEventListener('submit', e => { e.preventDefault(); if (invalid(['fn','ln','em','ph','ag'])) return; saveLead(); step(1); });
+  $('goB').addEventListener('click', async () => { if (!S.m) return; if (['fn','ln','em','ph','ag'].some(id => R[id]($(id).value))) { step(0); invalid(['fn','ln','em','ph','ag']); return; }
+    const submit = $('goB'), original = submit.textContent; submit.disabled = true; submit.textContent = 'Booking…';
     try {
       const opportunityId = await Promise.race([lead, new Promise(done => setTimeout(() => done(''), 6000))]);
       const payload = { ...contact(), opportunityId, age:$('ag').value, referralCode:$('rc').value.trim(), note:$('nt').value.trim(), concern:fx || '', ...attribution, slotStart:S.m.startISO, timezone:'Europe/London', consent:true, trackingConsent:cookie('moves_consent_v1') === 'allowed' };
@@ -152,9 +147,9 @@
       track('booking_confirmed', { appointment_id:data.confirmation.appointmentId, slot_start:data.confirmation.startISO, stub:!!data.confirmation.stub, utm_source:attribution.utmSource, utm_campaign:attribution.utmCampaign, landing_page_variant:attribution.landingPageVariant });
       sendMeta('track', 'Lead', { content_name:'Book a free consultation' }, { eventID:data.confirmation.appointmentId });
       sendMeta('track', 'Schedule', { content_name:'Free video consultation' }, { eventID:data.confirmation.appointmentId });
-      $('mc').dataset.t = st.getTime(); tick(); try { sessionStorage.removeItem("mv-slots"); } catch (e) {} step(3);
-    } catch (err) { let m = $('form').querySelector('.submit-error'); if (!m) { m = document.createElement('p'); m.className = 'msg submit-error'; m.setAttribute('role','alert'); $('go2').before(m); } m.textContent = err.message || 'Something went wrong booking your call. Please try again.'; }
-    finally { submit.disabled = false; submit.textContent = original; }
+      $('mc').dataset.t = st.getTime(); tick(); try { sessionStorage.removeItem("mv-slots"); } catch (e) {} step(2);
+    } catch (err) { let m = $('s1').querySelector('.submit-error'); if (!m) { m = document.createElement('p'); m.className = 'msg submit-error'; m.setAttribute('role','alert'); $('go').before(m); } m.textContent = err.message || 'Something went wrong booking your call. Please try again.'; }
+    finally { submit.disabled = !S.m; submit.textContent = original; }
   });
   function tick() { const t = +$('mc').dataset.t; if (!t) return; const d = t - Date.now(), mn = Math.round(d / 60000); $('cCd').textContent = d <= 0 ? 'now' : mn < 60 ? 'in ' + mn + ' min' : mn < 1440 ? 'in ' + Math.floor(mn / 60) + ' h ' + String(mn % 60).padStart(2, '0') + ' min' : 'in ' + Math.round(mn / 1440) + (Math.round(mn / 1440) === 1 ? ' day' : ' days'); }
   setInterval(tick, 30000);
@@ -182,7 +177,7 @@
   if ($('upL')) $('upL').addEventListener('click', () => { $('upP').hidden = true; $('upD').hidden = false; $('upD').innerHTML = '<span class="label">No rush</span><p>We’ll send a link with your reminder. Photos can wait until then.</p>'; });
   // keep typed details if the page is refreshed
   try { const sv = JSON.parse(sessionStorage.getItem('mv-bk') || '{}'); ['fn','ln','em','ph','ag'].forEach(id => { if (sv[id]) $(id).value = sv[id]; }); } catch (err) {}
-  ['form0', 'form'].forEach(f => $(f).addEventListener('input', () => { try { const o = {}; ['fn','ln','em','ph','ag'].forEach(id => o[id] = $(id).value); sessionStorage.setItem('mv-bk', JSON.stringify(o)); } catch (err) {} }));
+  $('form0').addEventListener('input', () => { try { const o = {}; ['fn','ln','em','ph','ag'].forEach(id => o[id] = $(id).value); sessionStorage.setItem('mv-bk', JSON.stringify(o)); } catch (err) {} });
   track('book_view', { utm_source:attribution.utmSource, utm_campaign:attribution.utmCampaign, landing_page_variant:attribution.landingPageVariant });
   loadAvailability();
 })();

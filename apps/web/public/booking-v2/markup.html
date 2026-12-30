@@ -4,7 +4,7 @@
   <section class="pk" aria-labelledby="ttl">
     <div class="top">
       <span class="lg"><img src="/results-a/assets/logos/moves-logo-ink.svg" alt="MOVES"></span>
-      <div class="prog" id="prog" role="img" aria-label="Step 1 of 4"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="prog" id="prog" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
       <a class="x label" href="/clear-aligners-results-a?results=a" id="backA">Back</a>
     </div>
 
@@ -18,7 +18,12 @@
           <div class="f"><label class="label" for="ln">Last name</label><input id="ln" name="family-name" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
           <div class="f w"><label class="label" for="em">Email</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required><span class="hint">Your Google Meet link goes here.</span><span class="msg" aria-live="polite"></span></div>
           <div class="f w"><label class="label" for="ph">Mobile</label><input id="ph" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required><span class="msg" aria-live="polite"></span></div>
+          <div class="f w"><label class="label" for="ag">Age</label><input id="ag" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" required><span class="msg" aria-live="polite"></span></div>
+          <p class="u18" id="u18" hidden>Under 18? A parent or guardian joins the call.</p>
         </div>
+        <div class="more"><button type="button" id="addCode">Have a referral code?</button><button type="button" id="addNote">Add a note for your expert</button></div>
+        <div class="extra" id="codeF" hidden><div class="f w"><label class="label" for="rc">Referral code</label><input id="rc" name="referral" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>
+        <div class="extra" id="noteF" hidden><div class="f w"><label class="label" for="nt">A note for your expert</label><textarea id="nt" name="note" rows="2" maxlength="500" placeholder="A tooth that bothers you, a date you’re working towards"></textarea></div></div>
         <div class="go is-ready" id="go0">
           <p><span>Free · No obligation</span><b>Next: your time</b></p>
           <button type="submit" class="btn">Continue</button>
@@ -36,29 +41,12 @@
 
       <div class="go" id="go">
         <p id="goP"><span>Free · 45 min · Google Meet</span><b>Choose a time</b></p>
-        <button type="button" class="btn" id="goB" disabled>Hold this time</button>
+        <button type="button" class="btn" id="goB" disabled>Confirm my call</button>
       </div>
+      <p class="legal">By confirming, you agree to our <a href="/terms" target="_blank" rel="noreferrer">terms</a> and <a href="/privacy-policy" target="_blank" rel="noreferrer">privacy notice</a>.</p>
       <p class="fine label"><span>Free</span><span>No obligation</span><span>On Google Meet</span></p>
       </div>
 
-    <div class="stage s2" id="s2" hidden>
-      <button type="button" class="held" id="held" aria-label="Change your time"><span class="label">Your call</span><b id="heldT"></b><span class="chg">Change</span></button>
-      <h1 id="ttl2" tabindex="-1">One last<br>thing.</h1>
-      <form id="form" novalidate autocomplete="on">
-        <div class="fl">
-          <div class="f w"><label class="label" for="ag">Age</label><input id="ag" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" required><span class="msg" aria-live="polite"></span></div>
-          <p class="u18" id="u18" hidden>Under 18? A parent or guardian joins the call.</p>
-        </div>
-        <div class="more"><button type="button" id="addCode">Have a referral code?</button><button type="button" id="addNote">Add a note for your expert</button></div>
-        <div class="extra" id="codeF" hidden><div class="f w"><label class="label" for="rc">Referral code</label><input id="rc" name="referral" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>
-        <div class="extra" id="noteF" hidden><div class="f w"><label class="label" for="nt">A note for your expert</label><textarea id="nt" name="note" rows="2" maxlength="500" placeholder="A tooth that bothers you, a date you’re working towards"></textarea></div></div>
-        <div class="go is-ready" id="go2">
-          <p><span>Free · No obligation</span><b id="go2T"></b></p>
-          <button type="submit" class="btn">Confirm my call</button>
-        </div>
-        <p class="legal">By confirming, you agree to our <a href="/terms" target="_blank" rel="noreferrer">terms</a> and <a href="/privacy-policy" target="_blank" rel="noreferrer">privacy notice</a>.</p>
-        </form>
-    </div>
     <div class="stage s3" id="s3" hidden>
       <p class="kick label"><i aria-hidden="true"></i>Booked · Move 01 of 06</p>
       <h1 id="ttl3" tabindex="-1">You’ve made<br>your first Move.</h1>
