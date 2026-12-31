@@ -156,6 +156,7 @@ form{margin-top:40px}
 .extra[hidden]{display:none}
 .s2 .go{margin-top:40px}
 .legal{margin:18px 0 0;font-size:12px;line-height:1.55;color:var(--m60)}
+#form0 .legal{margin:0 0 28px}
 .legal a{text-decoration:underline;text-underline-offset:3px}
 .u18[hidden],.told[hidden]{display:none}
 @media (max-width:760px){

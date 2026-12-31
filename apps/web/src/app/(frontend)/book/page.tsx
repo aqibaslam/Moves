@@ -38,7 +38,7 @@ export default function BookingPage() {
         className="is-light booking-root"
         dangerouslySetInnerHTML={{ __html: bookingMarkup }}
       />
-      <Script src="/booking-v2/interactions.v5.js?v=9" strategy="afterInteractive" />
+      <Script src="/booking-v2/interactions.v5.js?v=10" strategy="afterInteractive" />
     </>
   );
 }

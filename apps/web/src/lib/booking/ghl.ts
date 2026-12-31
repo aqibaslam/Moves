@@ -660,18 +660,53 @@ async function ownsOpportunity(id: string, contactId: string, pipelineId: string
   }
 }
 
+const leadWrites = new Map<string, Promise<unknown>>();
+
 /**
- * Save a lead before the booking is finished: create or update the contact, then
- * make sure it has one open opportunity in the consultation pipeline. An existing
- * one is reused as it is, so it is never moved back a stage.
+ * Save what the visitor has typed so far. Writes for the same person run one
+ * after another, so quick successive saves cannot create two opportunities.
  */
 export async function saveBookingLead(
+  input: BookingLead,
+): Promise<{ stub: boolean; opportunityId?: string }> {
+  const key = input.email || input.phone || '';
+  const run = (leadWrites.get(key) ?? Promise.resolve())
+    .catch(() => undefined)
+    .then(() => writeBookingLead(input));
+  leadWrites.set(key, run);
+  try {
+    return await run;
+  } finally {
+    if (leadWrites.get(key) === run) leadWrites.delete(key);
+  }
+}
+
+/** Add a contact note once; repeated saves of the same text are skipped. */
+async function saveContactNote(contactId: string, note: string): Promise<void> {
+  const url = `${BASE}/contacts/${encodeURIComponent(contactId)}/notes`;
+  const list = await fetchWithRetry(url, { headers: headers(), cache: 'no-store' });
+  if (!list.ok) throw new Error(`GHL notes read failed: ${list.status} ${await safeText(list)}`);
+  const data = (await list.json()) as { notes?: { body?: string }[] };
+  if (data.notes?.some((n) => n.body === note)) return;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: headers(),
+    cache: 'no-store',
+    body: JSON.stringify({ body: note }),
+  });
+  if (!res.ok) throw new Error(`GHL note failed: ${res.status} ${await safeText(res)}`);
+}
+
+async function writeBookingLead(
   input: BookingLead,
 ): Promise<{ stub: boolean; opportunityId?: string }> {
   const { locationId, live } = config();
   if (!live) return { stub: true };
 
   const customFields = [
+    field(CONTACT_FIELDS.age, input.age ? String(input.age) : ''),
+    field(CONTACT_FIELDS.concern, input.concern),
+    field(CONTACT_FIELDS.referralCode, input.referralCode),
     field(CONTACT_FIELDS.landingPageVariant, input.landingPageVariant),
     field(CONTACT_FIELDS.utmSource, input.utmSource),
     field(CONTACT_FIELDS.utmMedium, input.utmMedium),
@@ -693,7 +728,7 @@ export async function saveBookingLead(
       firstName: input.firstName,
       lastName: input.lastName,
       email: input.email,
-      phone: normalisePhone(input.phone),
+      phone: input.phone ? normalisePhone(input.phone) : undefined,
       source: input.utmSource ? `MOVES paid landing · ${input.utmSource}` : 'MOVES website consultation',
       customFields,
     }),
@@ -703,16 +738,34 @@ export async function saveBookingLead(
   const contactId = data.contact?.id ?? data.id;
   if (!contactId) throw new Error('GHL lead upsert returned no id');
 
-  const pipeline = await getPipeline();
-  const existing = await findOpenOpportunity(contactId, pipeline.id);
+  if (input.note) {
+    await saveContactNote(contactId, `Note from patient: ${input.note}`).catch((err) =>
+      console.error('[booking] saving the note failed', err),
+    );
+  }
+
+  const markStarted = () =>
+    addContactTags(contactId, [BOOKING_STARTED_TAG]).catch((err) =>
+      console.error('[booking] booking-started tag failed', err),
+    );
+
+  // Still tag the contact when the pipeline cannot be read, so unfinished
+  // bookings can be found even if opportunities are failing.
+  let pipeline: Awaited<ReturnType<typeof getPipeline>>;
+  let existing: Awaited<ReturnType<typeof findOpenOpportunity>>;
+  try {
+    pipeline = await getPipeline();
+    existing = await findOpenOpportunity(contactId, pipeline.id);
+  } catch (err) {
+    await markStarted();
+    throw err;
+  }
   if (existing) return { stub: false, opportunityId: existing };
 
-  await addContactTags(contactId, [BOOKING_STARTED_TAG]).catch((err) =>
-    console.error('[booking] booking-started tag failed', err),
-  );
+  await markStarted();
   const opportunityId = await createOpportunity(
     contactId,
-    `${input.firstName} ${input.lastName}`.trim(),
+    [input.firstName, input.lastName].filter(Boolean).join(' ') || input.email || input.phone || '',
     pipeline.id,
     pipeline.startedStageId,
   );

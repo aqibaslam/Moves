@@ -90,8 +90,9 @@ export type BookingSubmit = z.infer<typeof bookingSubmitSchema>;
 
 /** Step 1 alone — saved to the CRM before a time is chosen. */
 export const bookingLeadSchema = bookingDetailsSchema
-  .omit({ age: true, referralCode: true, note: true, concern: true })
-  .extend({ trackingConsent: z.boolean().optional().default(false) });
+  .partial()
+  .extend({ trackingConsent: z.boolean().optional().default(false) })
+  .refine((v) => Boolean(v.email || v.phone), 'An email or phone number is needed');
 export type BookingLead = z.infer<typeof bookingLeadSchema>;
 
 /** A single bookable time within a day. Labels are pre-formatted server-side

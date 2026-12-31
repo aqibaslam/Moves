@@ -110,20 +110,38 @@
   $('form0').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const ids = ['fn','ln','em','ph','ag'], i = ids.indexOf(e.target.id); if (i > -1 && i < ids.length - 1) { e.preventDefault(); $(ids[i + 1]).focus(); } } });
   const invalid = ids => { const bad = ids.filter(id => !chk(id)); if (bad.length) { track('booking_validation_error', { fields:bad }); $(bad[0]).focus(); } return bad.length > 0; };
   const contact = () => ({ firstName:$('fn').value.trim(), lastName:$('ln').value.trim(), email:$('em').value.trim(), phone:$('ph').value.trim() });
-  // Save the lead as soon as the visitor continues. It never holds them up: the
-  // next step opens straight away and a failed save is retried by the booking itself.
-  let lead = Promise.resolve(''), leadKey = '';
+  // Save what has been typed once there is an email or mobile, submitted or not.
+  // It never holds the visitor up, and only well-formed values are sent.
+  const draft = () => {
+    const age = $('ag').value;
+    if (age && +age < 15) return '';
+    const o = {};
+    Object.entries({ firstName:'fn', lastName:'ln', email:'em', phone:'ph', age:'ag' }).forEach(([key, id]) => { const v = $(id).value.trim(); if (v && !R[id](v)) o[key] = v; });
+    if (!o.email && !o.phone) return '';
+    if ($('rc').value.trim()) o.referralCode = $('rc').value.trim();
+    if ($('nt').value.trim()) o.note = $('nt').value.trim();
+    return JSON.stringify({ ...o, concern:fx || '', ...attribution, trackingConsent:cookie('moves_consent_v1') === 'allowed' });
+  };
+  let lead = Promise.resolve(''), leadKey = '', leadTimer = 0;
   const saveLead = () => {
-    const body = JSON.stringify({ ...contact(), ...attribution, trackingConsent:cookie('moves_consent_v1') === 'allowed' });
-    if (body === leadKey) return;
+    clearTimeout(leadTimer);
+    const body = draft();
+    if (!body || body === leadKey) return;
     leadKey = body;
+    const before = lead;
     lead = fetch('/api/booking/lead', { method:'POST', headers:{'Content-Type':'application/json'}, body, keepalive:true })
       .then(res => res.ok ? res.json() : Promise.reject(new Error('lead ' + res.status)))
-      .then(data => data.opportunityId || '')
-      .catch(() => { leadKey = ''; return ''; });
+      .then(data => data.opportunityId || before)
+      .catch(() => { leadKey = ''; return before; });
   };
+  const saveSoon = ms => { clearTimeout(leadTimer); leadTimer = setTimeout(saveLead, ms); };
+  $('form0').addEventListener('input', () => saveSoon(10000));
+  $('form0').addEventListener('change', () => saveSoon(2000));
+  addEventListener('pagehide', saveLead);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveLead(); });
   $('form0').addEventListener('submit', e => { e.preventDefault(); if (invalid(['fn','ln','em','ph','ag'])) return; saveLead(); step(1); });
   $('goB').addEventListener('click', async () => { if (!S.m) return; if (['fn','ln','em','ph','ag'].some(id => R[id]($(id).value))) { step(0); invalid(['fn','ln','em','ph','ag']); return; }
+    clearTimeout(leadTimer);
     const submit = $('goB'), original = submit.textContent; submit.disabled = true; submit.textContent = 'Booking…';
     try {
       const opportunityId = await Promise.race([lead, new Promise(done => setTimeout(() => done(''), 6000))]);

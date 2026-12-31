@@ -4,11 +4,11 @@ import { saveBookingLead } from '@/lib/booking/ghl';
 import { bookingLeadSchema } from '@/lib/booking/types';
 
 /**
- * Saves the first booking step to the CRM. Public and unauthenticated, so it
+ * Saves booking details to the CRM, including unsubmitted ones. Public and unauthenticated, so it
  * accepts same-site requests only and caps attempts per address. The cap is per
  * server instance: it slows abuse, it does not stop a determined sender.
  */
-const LIMIT = 8;
+const LIMIT = 30;
 const WINDOW_MS = 10 * 60_000;
 const hits = new Map<string, { count: number; resetAt: number }>();
 
